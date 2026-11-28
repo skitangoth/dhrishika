@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e9eee5">
+    <meta name="description" content="A four-day Hampta Pass trek from the green valleys of Kullu to the rugged landscapes of Lahaul, with an optional journey to Chandratal Lake.">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <title>Hampta Pass, 2025 — Shajee Kitangoth</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #fff8f0;
+        --ink: #25233c;
+        --muted: #625f73;
+        --line: #ded8e5;
+        --green: #176a78;
+        --green-dark: #29345b;
+        --orange: #c75253;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+      .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+      .topbar {
+        position: absolute;
+        z-index: 2;
+        inset: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 24px max(24px, calc((100vw - 1120px) / 2));
+        color: white;
+      }
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: .85rem;
+        font-weight: 750;
+        letter-spacing: .02em;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .wordmark img { display: block; width: 36px; height: 36px; }
+      .nav { display: flex; flex-wrap: wrap; gap: 24px; }
+      .nav a { font-size: .83rem; text-decoration: none; }
+      .nav a:hover, .nav a:focus-visible { color: #ffe08a; }
+      .hero {
+        position: relative;
+        display: flex;
+        min-height: min(760px, 92svh);
+        align-items: end;
+        overflow: hidden;
+        isolation: isolate;
+        padding: 150px 0 76px;
+        background: linear-gradient(145deg, #97c6c4 0%, #d7d9c9 42%, #eabf9b 100%);
+        color: white;
+      }
+      .hero::before, .hero::after {
+        position: absolute;
+        z-index: -1;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        content: "";
+        pointer-events: none;
+      }
+      .hero::before {
+        height: 73%;
+        background: linear-gradient(135deg, #667f82, #29345b 76%);
+        clip-path: polygon(0 55%, 13% 31%, 23% 58%, 40% 4%, 54% 46%, 69% 19%, 82% 55%, 100% 15%, 100% 100%, 0 100%);
+      }
+      .hero::after {
+        height: 48%;
+        background:
+          linear-gradient(180deg, transparent, rgb(24 29 47 / 86%)),
+          linear-gradient(135deg, #36485a, #1d273b);
+        clip-path: polygon(0 43%, 17% 15%, 31% 57%, 49% 25%, 64% 57%, 80% 6%, 100% 45%, 100% 100%, 0 100%);
+      }
+      .hero-content { position: relative; z-index: 1; }
+      .eyebrow {
+        margin: 0 0 18px;
+        color: #ffe08a;
+        font-size: .73rem;
+        font-weight: 750;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+      .hero h1 {
+        max-width: 800px;
+        margin: 0;
+        font: 400 clamp(3.4rem, 8vw, 7.2rem)/.92 var(--serif);
+        letter-spacing: -.06em;
+      }
+      .hero h1 em { color: #ffe08a; font-weight: 400; }
+      .hero-copy {
+        max-width: 610px;
+        margin: 26px 0 24px;
+        color: rgb(255 255 255 / 90%);
+        font-size: 1.05rem;
+        line-height: 1.75;
+      }
+      .route {
+        max-width: 900px;
+        color: rgb(255 255 255 / 82%);
+        font-size: .82rem;
+        line-height: 1.9;
+      }
+      .hero-link {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        margin-top: 20px;
+        border: 1px solid rgb(255 255 255 / 72%);
+        border-radius: 999px;
+        padding: 0 18px;
+        color: white;
+        font-size: .82rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background .2s ease, color .2s ease;
+      }
+      .hero-link:hover { background: white; color: var(--green-dark); }
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-block: 20px;
+        border-bottom: 1px solid var(--line);
+      }
+      .fact {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        border-right: 1px solid var(--line);
+        padding-right: 20px;
+        color: var(--muted);
+        font-size: .78rem;
+      }
+      .fact:last-child { border: 0; }
+      .fact strong { color: var(--green-dark); font-size: .9rem; }
+      .intro {
+        display: grid;
+        grid-template-columns: .8fr 1.2fr;
+        gap: 72px;
+        align-items: start;
+        padding-block: 100px;
+      }
+      .intro h2, .extension h2 {
+        margin: 0;
+        font: 400 clamp(2.4rem, 5vw, 4.2rem)/1.04 var(--serif);
+        letter-spacing: -.045em;
+      }
+      .intro h2 em, .extension h2 em { color: var(--green); }
+      .intro-copy p, .day-card p, .extension p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        line-height: 1.85;
+      }
+      .section-label {
+        margin: 0 0 18px;
+        color: var(--green);
+        font-size: .73rem;
+        font-weight: 750;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+      .days {
+        padding-block: 88px 104px;
+        border-top: 1px solid var(--line);
+        background: linear-gradient(135deg, #fff4ec, #f8f2fb 60%, #eef7f1);
+      }
+      .days-heading { max-width: 700px; margin-bottom: 42px; }
+      .days-heading h2 {
+        margin: 0;
+        font: 400 clamp(2.5rem, 5vw, 4.3rem)/1.04 var(--serif);
+        letter-spacing: -.045em;
+      }
+      .day-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .day-card {
+        min-height: 280px;
+        border: 1px solid #e3d9e8;
+        border-radius: 12px;
+        padding: 28px;
+        background: rgb(255 255 255 / 76%);
+      }
+      .day-number {
+        display: block;
+        margin-bottom: 18px;
+        color: var(--orange);
+        font-size: .73rem;
+        font-weight: 750;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+      .day-card h3 {
+        margin: 0 0 16px;
+        font: 400 clamp(1.7rem, 3vw, 2.3rem)/1.1 var(--serif);
+      }
+      .day-card p:last-child { margin-bottom: 0; }
+      .altitude { color: var(--green-dark); font-size: .8rem; font-weight: 700; }
+      .extension { padding-block: 100px; }
+      .extension-inner {
+        display: grid;
+        grid-template-columns: .8fr 1.2fr;
+        gap: 72px;
+        align-items: center;
+      }
+      .extension-card {
+        border-radius: 12px;
+        padding: 34px;
+        background: linear-gradient(135deg, #eaf3ed, #e7eef7 70%, #f8eadd);
+      }
+      .extension-card .hero-link {
+        border-color: var(--green);
+        background: var(--green);
+      }
+      .extension-card .hero-link:hover { background: var(--green-dark); color: white; }
+      .closing {
+        padding-block: 70px;
+        background: linear-gradient(130deg, #fff0e8, #f7eafa 55%, #e9f5ee);
+        text-align: center;
+      }
+      .closing p {
+        max-width: 740px;
+        margin: 0 auto;
+        color: var(--green-dark);
+        font: italic clamp(1.5rem, 3vw, 2.1rem)/1.5 var(--serif);
+      }
+      footer { padding: 25px 0; background: #25233c; color: white; }
+      .footer-inner { display: flex; justify-content: space-between; gap: 20px; font-size: .78rem; }
+      .footer-inner a { text-decoration: none; }
+      .footer-inner a:hover { color: #ffe08a; }
+
+      @media (max-width: 760px) {
+        .topbar { align-items: flex-start; flex-direction: column; gap: 14px; padding: 20px 24px; }
+        .nav { gap: 18px; }
+        .hero { min-height: 700px; min-height: 88svh; padding-bottom: 54px; }
+        .intro, .extension-inner { grid-template-columns: 1fr; gap: 28px; padding-block: 72px; }
+        .days { padding-block: 68px 76px; }
+      }
+      @media (max-width: 560px) {
+        .wrap { width: min(1120px, calc(100% - 32px)); }
+        .hero h1 { font-size: clamp(3rem, 15vw, 4.5rem); }
+        .day-grid { grid-template-columns: 1fr; }
+        .day-card { min-height: 0; padding: 24px; }
+        .fact { border: 0; padding-right: 8px; }
+        .facts { gap: 10px 18px; }
+        .extension-card { padding: 26px; }
+        .footer-inner { flex-direction: column; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="topbar">
+        <a class="wordmark" href="index.html#home" aria-label="Shajee Kitangoth home">
+          <img src="logo.svg" alt="">
+          <span>SHAJEE KITANGOTH</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html#about">About</a>
+          <a href="index.html#work">Consulting</a>
+          <a href="index.html#photography">Photography</a>
+          <a href="travel.html">Travel</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="wrap hero-content">
+        <p class="eyebrow">Indian Himalayas · 2025</p>
+        <h1>The Hampta <em>Pass</em> trek</h1>
+        <p class="hero-copy">Four days on foot, crossing from the lush valleys of Kullu to the stark, high-altitude landscapes of Lahaul. The mountains changed with every step; the memories stayed.</p>
+        <p class="route">Manali <span aria-hidden="true">→</span> Jobra <span aria-hidden="true">→</span> Chika <span aria-hidden="true">→</span> Balu Ka Ghera <span aria-hidden="true">→</span> Hampta Pass <span aria-hidden="true">→</span> Shea Goru <span aria-hidden="true">→</span> Chatru</p>
+        <a class="hero-link" href="#days">Follow the four-day trail <span aria-hidden="true">↓</span></a>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap facts" aria-label="Trek highlights">
+        <div class="fact"><strong>4 days</strong><span>on the trail</span></div>
+        <div class="fact"><strong>14,100 ft</strong><span>Hampta Pass</span></div>
+        <div class="fact"><strong>Kullu → Lahaul</strong><span>two worlds in one trek</span></div>
+      </div>
+
+      <section class="wrap intro">
+        <div>
+          <p class="section-label">A dream come true</p>
+          <h2>One trail. <em>Many worlds.</em></h2>
+        </div>
+        <div class="intro-copy">
+          <p>Some places leave a mark long after the journey ends. Hampta Pass was one of them: a route between the green valleys of Kullu and the rugged, almost otherworldly terrain of Lahaul.</p>
+          <p>Over four days, forest paths opened into wildflower meadows, icy streams and snow-covered slopes. Each camp brought a different kind of mountain quiet—and the climb to the pass brought the unforgettable view from the other side.</p>
+        </div>
+      </section>
+
+      <section class="days" id="days">
+        <div class="wrap">
+          <div class="days-heading">
+            <p class="section-label">The journey, day by day</p>
+            <h2>Four days in the <em>mountains</em></h2>
+          </div>
+          <div class="day-grid">
+            <article class="day-card">
+              <span class="day-number">Day 01 · The beginning</span>
+              <h3>Manali to Chika</h3>
+              <p>After a drive from Manali to Jobra, at about 9,800 feet, the walk began beneath a canopy of pine. The trail led to Chika, a quiet meadow beside a stream. Our first night in tents brought crisp air, a sky full of stars and the simple camaraderie of the trail.</p>
+              <p class="altitude">Jobra · 9,800 ft</p>
+            </article>
+            <article class="day-card">
+              <span class="day-number">Day 02 · Into the wild</span>
+              <h3>Chika to Balu Ka Ghera</h3>
+              <p>Wooden bridges, ridgelines and river crossings marked the way as the forests gave way to alpine meadows. The icy glacial stream crossing was cold, slippery and full of laughter. By Balu Ka Ghera, the air felt thinner and the mountains closer.</p>
+            </article>
+            <article class="day-card">
+              <span class="day-number">Day 03 · The high point</span>
+              <h3>Balu Ka Ghera to Shea Goru</h3>
+              <p>The steep climb to Hampta Pass, around 14,100 feet, tested our legs and resolve. Snowfields and peaks stretched around us. At the top, the green of Kullu gave way to the bare, moon-like textures of Lahaul. The descent to Shea Goru felt like a hard-won arrival on the other side.</p>
+              <p class="altitude">Hampta Pass · about 14,100 ft</p>
+            </article>
+            <article class="day-card">
+              <span class="day-number">Day 04 · The final stretch</span>
+              <h3>Shea Goru to Chatru</h3>
+              <p>The last stretch wound over rocky, rugged ground toward Chatru, where the landscape of Lahaul took center stage. Reaching the end of the trek brought a bittersweet feeling: the journey was over, but the mountains had changed the way we would remember it.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="extension">
+        <div class="wrap extension-inner">
+          <div>
+            <p class="section-label">An optional continuation</p>
+            <h2>On to <em>Chandratal</em></h2>
+          </div>
+          <div class="extension-card">
+            <p>For some trekkers, the journey continues from Chatru with a scenic drive to Chandratal Lake. After seeing it in travel films and photographs, arriving at the lake can feel like a dream carried one step further.</p>
+            <a class="hero-link" href="https://photos.app.goo.gl/5NKAhnVj8poMYapC6" target="_blank" rel="noopener noreferrer">Browse the shared trek album <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing">
+        <div class="wrap">
+          <p>Some journeys end when you return home. Others keep travelling with you.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>© 2026 Shajee Kitangoth</span>
+        <a href="travel.html">Back to travel stories</a>
+      </div>
+    </footer>
+  </body>
+</html>
