@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff8f0">
+    <meta name="description" content="A motorcycle journey through Ladakh, from Manali and Zanskar to Hanle, Umling La, and Tso Moriri.">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <title>Chasing the Sky — Travel Photography | Shajee Kitangoth</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #fff8f0;
+        --ink: #25233c;
+        --muted: #625f73;
+        --line: #ded8e5;
+        --green: #176a78;
+        --green-dark: #29345b;
+        --orange: #c75253;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+      .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+      .topbar {
+        position: absolute;
+        z-index: 2;
+        inset: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 24px max(24px, calc((100vw - 1120px) / 2));
+        color: white;
+      }
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: .85rem;
+        font-weight: 750;
+        letter-spacing: .02em;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .wordmark img { display: block; width: 36px; height: 36px; }
+      .nav { display: flex; flex-wrap: wrap; gap: 24px; }
+      .nav a { font-size: .83rem; text-decoration: none; }
+      .nav a:hover, .nav a:focus-visible { color: #ffe08a; }
+      .hero {
+        position: relative;
+        display: flex;
+        min-height: min(760px, 92svh);
+        align-items: end;
+        overflow: hidden;
+        padding: 150px 0 76px;
+        background: #29345b url("travel-assets/gonbo-ronjon.jpg") center 48% / cover no-repeat;
+        color: white;
+      }
+      .hero::before {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgb(20 23 43 / 78%), rgb(20 23 43 / 32%) 70%),
+          linear-gradient(0deg, rgb(20 23 43 / 45%), transparent 75%);
+        content: "";
+      }
+      .hero-content { position: relative; z-index: 1; }
+      .eyebrow {
+        margin: 0 0 18px;
+        color: #ffe08a;
+        font-size: .73rem;
+        font-weight: 750;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+      .hero h1 {
+        max-width: 800px;
+        margin: 0;
+        font: 400 clamp(3.4rem, 8vw, 7.2rem)/.92 var(--serif);
+        letter-spacing: -.06em;
+      }
+      .hero h1 em { color: #ffe08a; font-weight: 400; }
+      .hero-copy {
+        max-width: 590px;
+        margin: 26px 0 22px;
+        color: rgb(255 255 255 / 88%);
+        font-size: 1.05rem;
+        line-height: 1.75;
+      }
+      .route { max-width: 850px; color: rgb(255 255 255 / 78%); font-size: .82rem; line-height: 1.8; }
+      .journey-nav {
+        position: relative;
+        z-index: 1;
+        border-bottom: 1px solid var(--line);
+        background: #fffdf9;
+      }
+      .journey-links {
+        display: flex;
+        gap: 24px;
+        overflow-x: auto;
+        padding-block: 18px;
+        scrollbar-width: thin;
+      }
+      .journey-links a {
+        color: var(--muted);
+        font-size: .8rem;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .journey-links a:hover { color: var(--green); }
+      .intro {
+        display: grid;
+        grid-template-columns: 1fr .85fr;
+        gap: 72px;
+        align-items: center;
+        padding-block: 100px;
+      }
+      .intro h2, .chapter h2, .reflection h2 {
+        margin: 0 0 22px;
+        font: 400 clamp(2.4rem, 5vw, 4.2rem)/1.04 var(--serif);
+        letter-spacing: -.045em;
+      }
+      .intro h2 em, .chapter h2 em, .reflection h2 em { color: var(--green); }
+      .intro p, .chapter-copy p, .reflection p {
+        color: var(--muted);
+        line-height: 1.85;
+      }
+      .intro p { margin: 0 0 18px; }
+      .lead-photo, .photo { margin: 0; }
+      .lead-photo img, .photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 4px;
+        background: #e7e1d8;
+      }
+      .lead-photo figcaption, .photo figcaption {
+        margin-top: 9px;
+        color: var(--muted);
+        font-size: .75rem;
+        line-height: 1.5;
+      }
+      .chapter {
+        padding-block: 88px;
+        border-top: 1px solid var(--line);
+      }
+      .chapter:nth-of-type(even) { background: linear-gradient(115deg, #fff4ec, #f8f2fb 66%, #eef7f1); }
+      .chapter-inner { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: start; }
+      .chapter-number {
+        display: block;
+        margin-bottom: 13px;
+        color: var(--green);
+        font-size: .75rem;
+        font-weight: 750;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+      }
+      .chapter h2 { font-size: clamp(2.25rem, 4.4vw, 3.8rem); }
+      .chapter-copy p { margin: 0 0 18px; }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 30px;
+        align-items: start;
+      }
+      .gallery .photo-wide { grid-column: 1 / -1; }
+      .gallery .photo-wide img { max-height: 620px; object-fit: cover; }
+      .gallery .photo-portrait img { max-height: 620px; object-fit: contain; background: #171722; }
+      .reflection {
+        padding-block: 110px;
+        background: linear-gradient(130deg, #fff0e8, #f7eafa 55%, #e9f5ee);
+      }
+      .reflection-inner { max-width: 790px; margin-inline: auto; }
+      .reflection p { margin: 0 0 18px; }
+      .reflection .closing {
+        margin-top: 30px;
+        color: var(--green-dark);
+        font: italic 1.3rem/1.6 var(--serif);
+      }
+      .reflection-photo { margin-top: 36px; }
+      footer { padding: 25px 0; background: #25233c; color: white; }
+      .footer-inner { display: flex; justify-content: space-between; gap: 20px; font-size: .78rem; }
+      .footer-inner a { text-decoration: none; }
+      .footer-inner a:hover { color: #ffe08a; }
+
+      @media (max-width: 760px) {
+        .topbar { align-items: flex-start; flex-direction: column; gap: 14px; padding: 20px 24px; }
+        .nav { gap: 18px; }
+        .hero { min-height: 700px; min-height: 88svh; padding-bottom: 54px; }
+        .intro { grid-template-columns: 1fr; gap: 34px; padding-block: 70px; }
+        .chapter { padding-block: 65px; }
+        .chapter-inner { grid-template-columns: 1fr; gap: 16px; }
+        .chapter-number { margin-top: 0; }
+        .gallery { gap: 10px; }
+        .reflection { padding-block: 76px; }
+      }
+      @media (max-width: 480px) {
+        .wrap { width: min(1120px, calc(100% - 32px)); }
+        .hero h1 { font-size: clamp(3rem, 15vw, 4.5rem); }
+        .gallery { grid-template-columns: 1fr; }
+        .gallery .photo-wide { grid-column: auto; }
+        .footer-inner { flex-direction: column; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="topbar">
+        <a class="wordmark" href="index.html#home" aria-label="Shajee Kitangoth home">
+          <img src="logo.svg" alt="">
+          <span>SHAJEE KITANGOTH</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html#about">About</a>
+          <a href="index.html#work">Consulting</a>
+          <a href="index.html#photography">Photography</a>
+          <a href="travel.html" aria-current="page">Travel</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="wrap hero-content">
+        <p class="eyebrow">Travel photography · Indian Himalayas</p>
+        <h1>Chasing the <em>Sky</em></h1>
+        <p class="hero-copy">An eleven-day motorcycle journey through Ladakh: high passes, remote valleys, clear lakes, and the people and moments that made the road unforgettable.</p>
+        <p class="route">Manali <span aria-hidden="true">→</span> Jispa <span aria-hidden="true">→</span> Padum <span aria-hidden="true">→</span> Kargil <span aria-hidden="true">→</span> Leh <span aria-hidden="true">→</span> Hanle <span aria-hidden="true">→</span> Umling La <span aria-hidden="true">→</span> Tso Moriri <span aria-hidden="true">→</span> Leh</p>
+      </div>
+    </header>
+
+    <nav class="journey-nav" aria-label="Journey chapters">
+      <div class="wrap journey-links">
+        <a href="#beginning">The beginning</a>
+        <a href="#zanskar">Zanskar</a>
+        <a href="#glaciers">Glaciers</a>
+        <a href="#leh">Leh</a>
+        <a href="#hanle">Hanle</a>
+        <a href="#umling-la">Umling La</a>
+        <a href="#tso-moriri">Tso Moriri</a>
+        <a href="#final-leg">The final leg</a>
+        <a href="#reflections">Reflections</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="wrap intro" id="beginning">
+        <div>
+          <p class="eyebrow">The journey begins</p>
+          <h2>The mountains were the destination. <em>The journey became the memory.</em></h2>
+          <p>Some journeys lead us to a destination, while others leave a lasting impression long after they end. My recent motorcycle trip through Ladakh clearly fit the latter category.</p>
+          <p>Over eleven days, our route crossed striking landscapes in the Indian Himalayas. The expedition started in Manali, where riders gathered for final briefings and checks. Beyond the thrill lay the demands of altitude, weather, and terrain.</p>
+          <p>The next morning, we rode through the Atal Tunnel into the Lahaul Valley. Lush surroundings faded into rugged mountains. Our stop at Jispa, above the Bhaga River, allowed time to adjust and take in the calm of the Himalayas.</p>
+        </div>
+        <figure class="lead-photo">
+          <img src="travel-assets/ladakh-riders.jpg" alt="Seven motorcyclists pause together on a high Himalayan road" fetchpriority="high">
+          <figcaption>Seven riders, seven bikes, one journey through the Himalayas.</figcaption>
+        </figure>
+      </section>
+
+      <section class="chapter" id="zanskar">
+        <div class="wrap chapter-inner">
+          <div>
+            <span class="chapter-number">01 · Zanskar</span>
+            <h2>Into the heart of <em>Zanskar</em></h2>
+          </div>
+          <div class="chapter-copy">
+            <p>One of the most striking parts of the journey was climbing Shinku La, which rises above 16,700 feet. Crossing this high pass brought us into the Zanskar Valley, a place known for its stark beauty and isolation.</p>
+            <p>Road conditions grew tougher, yet each difficulty brought remarkable views. A key moment was seeing the grand Gonbo Ronjon Mountain, honored by the local Buddhist community. The terrain seemed untouched, with every curve revealing another stunning scene.</p>
+            <div class="gallery">
+              <figure class="photo photo-wide">
+                <img src="travel-assets/shinku-la.jpg" alt="Riders at the Shinku La pass surrounded by prayer flags" loading="lazy">
+                <figcaption>At Shinku La, above 16,700 feet.</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="travel-assets/gonbo-ronjon.jpg" alt="The dramatic rocky peak of Gonbo Ronjon beneath a cloudy sky" loading="lazy">
+                <figcaption>Gonbo Ronjon.</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="travel-assets/zanskar-valley.jpg" alt="A small settlement in the wide, rugged Zanskar Valley" loading="lazy">
+                <figcaption>A quiet valley settlement.</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="travel-assets/mountain-roadside.jpg" alt="A roadside stop set into a steep Himalayan mountainside" loading="lazy">
+                <figcaption>A roadside stop in the mountains.</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="travel-assets/roadside-pause.jpg" alt="A rider pauses in the middle of a mountain road" loading="lazy">
+                <figcaption>A moment to pause along the road.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="glaciers">
+        <div class="wrap chapter-inner">
+          <div>
+            <span class="chapter-number">02 · Padum to Kargil</span>
+            <h2>Glaciers and changing <em>landscapes</em></h2>
+          </div>
+          <div class="chapter-copy">
+            <p>The path from Padum to Kargil showed the area's wide variety. Huge ice formations filled the horizon, including the impressive Drang Drung Glacier, among the largest nearby. We also saw the commanding Nun Kun glacier system along the way.</p>
+            <p>Standing before these vast shapes felt humbling, a reminder of nature's strength and endurance.</p>
+            <div class="gallery">
+              <figure class="photo">
+                <img src="travel-assets/drang-drung-glacier.jpg" alt="A glacier winding between dark Himalayan mountain slopes" loading="lazy">
+                <figcaption>Glacial ice between the mountain slopes.</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="travel-assets/kargil-hillside.jpg" alt="Houses clustered across a steep hillside" loading="lazy">
+                <figcaption>A hillside settlement on the route.</figcaption>
+              </figure>
+              <figure class="photo photo-wide">
+                <img src="travel-assets/highway-sign.jpg" alt="A roadside sign beside a mountain highway" loading="lazy">
+                <figcaption>One of the many reminders of how far the road had taken us.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="leh">
+        <div class="wrap chapter-inner">
+          <div>
+            <span class="chapter-number">03 · Leh</span>
+            <h2>Reaching <em>Leh</em></h2>
+          </div>
+          <div class="chapter-copy">
+            <p>The drive from Kargil to Leh followed the well-known Srinagar–Leh Highway, crossing Namik La and Fotu La before dropping into Leh. Moving from rough mountain roads to the lively town gave us a clear sense of success.</p>
+            <p>A rest day in Leh allowed us to explore local monasteries, the bustling market, and the iconic Shanti Stupa, while also preparing ourselves for the most challenging stages of the expedition.</p>
+            <div class="gallery">
+              <figure class="photo photo-wide">
+                <img src="travel-assets/leh-market.jpg" alt="A broad pedestrian plaza in Leh" loading="lazy">
+                <figcaption>A pause in the lively streets of Leh.</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="travel-assets/leh-palace.jpg" alt="A historic palace overlooking Leh" loading="lazy">
+                <figcaption>A hilltop palace above the town.</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="travel-assets/mountain-village.jpg" alt="A small settlement among rugged mountains" loading="lazy">
+                <figcaption>Mountain villages along the way.</figcaption>
+              </figure>
+              <figure class="photo photo-wide">
+                <img src="travel-assets/high-altitude-sign.jpg" alt="A high-altitude route sign beside the road" loading="lazy">
+                <figcaption>A sign marking the high mountain route.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="hanle">
+        <div class="wrap chapter-inner">
+          <div>
+            <span class="chapter-number">04 · Hanle</span>
+            <h2>A sky full of <em>stars</em></h2>
+          </div>
+          <div class="chapter-copy">
+            <p>Of all the places we visited, Hanle left perhaps the deepest impression. Situated at approximately 4,500 metres above sea level and home to India's high-altitude astronomical observatory, Hanle is famous for its remarkably clear skies.</p>
+            <p>As darkness settled, the sky transformed into a spectacular display of stars. Away from urban lights, the Milky Way appeared with stunning clarity. As someone with a keen interest in astrophotography, witnessing this celestial spectacle was one of the defining moments of the trip.</p>
+            <p>The silence of the region, combined with the brilliance of the night sky, created an experience that words can scarcely capture.</p>
+            <div class="gallery">
+              <figure class="photo">
+                <img src="travel-assets/hanle-evening.jpg" alt="Evening light over the open landscape around Hanle" loading="lazy">
+                <figcaption>Evening settles over Hanle.</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="travel-assets/hanle-observatory.jpg" alt="A large astronomical telescope at the Hanle observatory" loading="lazy">
+                <figcaption>The high-altitude observatory.</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="travel-assets/milky-way-wide.jpg" alt="The Milky Way stretching across a dark night sky" loading="lazy">
+                <figcaption>The Milky Way above the Himalayas.</figcaption>
+              </figure>
+              <figure class="photo photo-portrait">
+                <img src="travel-assets/milky-way-vertical.jpg" alt="A vertical astrophotograph of the Milky Way" loading="lazy">
+                <figcaption>A closer view of the star-filled sky.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="umling-la">
+        <div class="wrap chapter-inner">
+          <div>
+            <span class="chapter-number">05 · The high plateau</span>
+            <h2>Umling La: <em>testing limits</em></h2>
+          </div>
+          <div class="chapter-copy">
+            <p>Every expedition has a defining challenge, and for us it was Umling La. Rising to over 19,000 feet, the route tested both riders and machines. The terrain consisted of vast Himalayan plateaus and barren landscapes where the effects of altitude were impossible to ignore. The ride demanded concentration, patience, and endurance.</p>
+            <p>Standing at the summit, however, made every challenge worthwhile. The achievement was not simply about reaching a destination but about embracing the journey that led there.</p>
+            <div class="gallery">
+              <figure class="photo">
+                <img src="travel-assets/umling-la-sign.jpg" alt="A rider beside a sign at Umling La" loading="lazy">
+                <figcaption>At the Umling La sign.</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="travel-assets/umling-la-gateway.jpg" alt="A colorful gateway on the high-altitude road" loading="lazy">
+                <figcaption>A landmark on the high plateau.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="tso-moriri">
+        <div class="wrap chapter-inner">
+          <div>
+            <span class="chapter-number">06 · Changthang</span>
+            <h2>The serenity of <em>Tso Moriri</em></h2>
+          </div>
+          <div class="chapter-copy">
+            <p>From the stark landscapes of Umling La, we travelled towards Tso Moriri, one of Ladakh's most beautiful high-altitude lakes. Located in the Changthang region, the lake is a sanctuary for wildlife and is known for its clear waters framed by snow-capped mountains.</p>
+            <p>The tranquillity of Tso Moriri provided a striking contrast to the rugged terrain we had traversed. It was an ideal setting to pause, reflect, and appreciate the extraordinary environment surrounding us.</p>
+            <div class="gallery">
+              <figure class="photo photo-wide">
+                <img src="travel-assets/tso-moriri-lake.jpg" alt="Clear turquoise water at Tso Moriri beneath snow-capped mountains" loading="lazy">
+                <figcaption>Tso Moriri, framed by the mountains.</figcaption>
+              </figure>
+              <figure class="photo photo-wide">
+                <img src="travel-assets/tso-moriri-shore.jpg" alt="The open shore and broad mountain landscape around Tso Moriri" loading="lazy">
+                <figcaption>A quiet moment beside the lake.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="final-leg">
+        <div class="wrap chapter-inner">
+          <div>
+            <span class="chapter-number">07 · Back to Leh</span>
+            <h2>The final <em>leg</em></h2>
+          </div>
+          <div class="chapter-copy">
+            <p>The return journey to Leh included a visit to the magnificent Thiksey Monastery, renowned for its resemblance to Tibet's Potala Palace. As the expedition drew to a close, our farewell dinner became an occasion to relive memorable moments, share stories from the road, and celebrate a successful adventure.</p>
+            <p>The next morning, as flights departed Leh, each rider carried home more than photographs and souvenirs. We carried experiences that would remain vivid for years to come.</p>
+            <div class="gallery">
+              <figure class="photo">
+                <img src="travel-assets/thiksey-monastery.jpg" alt="Thiksey Monastery rising above the surrounding settlement" loading="lazy">
+                <figcaption>Thiksey Monastery.</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="travel-assets/monastery-courtyard.jpg" alt="A colorful monastery building and courtyard" loading="lazy">
+                <figcaption>Details from the monastery.</figcaption>
+              </figure>
+              <figure class="photo photo-wide">
+                <img src="travel-assets/monastery-interior.jpg" alt="A richly decorated Buddhist shrine inside a monastery" loading="lazy">
+                <figcaption>A quiet moment inside.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="reflection" id="reflections">
+        <div class="wrap reflection-inner">
+          <p class="eyebrow">Looking back</p>
+          <h2>Reflections</h2>
+          <p>Ladakh is not merely a destination; it is an experience that challenges, inspires, and transforms.</p>
+          <p>From the valleys of Jispa and the dramatic landscapes of Zanskar to the star-filled skies of Hanle and the lofty heights of Umling La, every stage of the journey offered something unique. The roads demanded respect, the mountains inspired awe, and the shared experiences strengthened bonds among fellow travellers.</p>
+          <p>By the end of the expedition, our motorcycles were covered in dust and our riding gear carried the marks of thousands of kilometres. Yet the most valuable souvenirs were the memories we had gathered along the way.</p>
+          <p>Looking back, I realise that the true highlight was not a particular destination or mountain pass. It was the journey itself: every sunrise, every winding mountain road, every conversation over a cup of tea, and every moment spent amidst the grandeur of the Himalayas.</p>
+          <p class="closing">Some journeys end when you return home.<br>Others continue to travel with you.<br>This was one of them.</p>
+          <figure class="lead-photo reflection-photo">
+            <img src="travel-assets/riders-reflection.jpg" alt="The riders gathered with their motorcycles beneath the Himalayan peaks" loading="lazy">
+            <figcaption>Seven riders bringing the journey to a close.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>© 2026 Shajee Kitangoth</span>
+        <a href="index.html">Back to the portfolio</a>
+      </div>
+    </footer>
+  </body>
+</html>

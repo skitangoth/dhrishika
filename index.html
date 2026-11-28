@@ -188,7 +188,9 @@
         padding: 9px 13px;
         color: #4e526c;
         font-size: .78rem;
+        text-decoration: none;
       }
+      .interest[href]:hover { border-color: var(--green); color: var(--green); }
       #work { background: linear-gradient(145deg, #fffaf1, #f2efff 72%, #edf8f5); }
       .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
       .service {
@@ -421,7 +423,7 @@
         <a href="#about">About</a>
         <a href="#work">Consulting</a>
         <a href="#photography">Photography</a>
-        <a href="#photography">Travel</a>
+        <a href="travel.html">Travel</a>
         <a href="#contact">Contact</a>
       </nav>
     </header>
@@ -449,7 +451,7 @@
             <div class="interests" aria-label="Interests">
               <span class="interest">VLSI design</span>
               <span class="interest">Independent consulting</span>
-              <span class="interest">Travel photography</span>
+              <a class="interest" href="travel.html">Travel photography</a>
               <span class="interest">Music &amp; sound</span>
             </div>
           </div>
