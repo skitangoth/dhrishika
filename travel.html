@@ -99,6 +99,27 @@
         line-height: 1.75;
       }
       .route { max-width: 850px; color: rgb(255 255 255 / 78%); font-size: .82rem; line-height: 1.8; }
+      .story-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .story-link {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        border: 1px solid rgb(255 255 255 / 72%);
+        border-radius: 999px;
+        padding: 0 18px;
+        background: rgb(20 23 43 / 38%);
+        color: white;
+        font-size: .82rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background .2s ease, color .2s ease;
+      }
+      .story-link:hover { background: white; color: var(--green-dark); }
       .journey-nav {
         position: relative;
         z-index: 1;
@@ -238,6 +259,10 @@
         <h1>Chasing the <em>Sky</em></h1>
         <p class="hero-copy">An eleven-day motorcycle journey through Ladakh: high passes, remote valleys, clear lakes, and the people and moments that made the road unforgettable.</p>
         <p class="route">Manali <span aria-hidden="true">→</span> Jispa <span aria-hidden="true">→</span> Padum <span aria-hidden="true">→</span> Kargil <span aria-hidden="true">→</span> Leh <span aria-hidden="true">→</span> Hanle <span aria-hidden="true">→</span> Umling La <span aria-hidden="true">→</span> Tso Moriri <span aria-hidden="true">→</span> Leh</p>
+        <nav class="story-links" aria-label="Travel stories">
+          <a class="story-link" href="#beginning">Ladakh · Chasing the Sky</a>
+          <a class="story-link" href="hampta-pass.html">Hampta Pass · 2025</a>
+        </nav>
       </div>
     </header>
 
@@ -252,7 +277,6 @@
         <a href="#tso-moriri">Tso Moriri</a>
         <a href="#final-leg">The final leg</a>
         <a href="#reflections">Reflections</a>
-        <a href="hampta-pass.html">Hampta Pass · 2025</a>
       </div>
     </nav>
 
