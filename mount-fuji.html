@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eef1f3">
+    <meta name="description" content="A first trek with my daughter on Mount Fuji: steep volcanic trails, persistent rain, and the quiet confidence built one step at a time.">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <title>A Maiden Trek on Mount Fuji — Shajee Kitangoth</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #fffaf4;
+        --ink: #25233c;
+        --muted: #625f73;
+        --line: #ded8e5;
+        --blue: #2f6173;
+        --blue-dark: #202d3f;
+        --gold: #f2cf8a;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+      .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+      .topbar {
+        position: absolute;
+        z-index: 2;
+        inset: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 24px max(24px, calc((100vw - 1120px) / 2));
+        color: white;
+      }
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: .85rem;
+        font-weight: 750;
+        letter-spacing: .02em;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .wordmark img { display: block; width: 36px; height: 36px; }
+      .nav { display: flex; flex-wrap: wrap; gap: 24px; }
+      .nav a { font-size: .83rem; text-decoration: none; }
+      .nav a:hover, .nav a:focus-visible { color: var(--gold); }
+      .hero {
+        position: relative;
+        display: flex;
+        min-height: min(780px, 94svh);
+        align-items: end;
+        overflow: hidden;
+        isolation: isolate;
+        padding: 150px 0 76px;
+        background: var(--blue-dark);
+        color: white;
+      }
+      .hero-photo { position: absolute; z-index: -1; inset: 0; margin: 0; }
+      .hero-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 42%;
+      }
+      .hero::before {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgb(20 23 43 / 76%), rgb(20 23 43 / 28%) 78%),
+          linear-gradient(0deg, rgb(20 23 43 / 66%), transparent 82%);
+        content: "";
+        pointer-events: none;
+      }
+      .hero-content { position: relative; z-index: 1; }
+      .eyebrow, .section-label {
+        margin: 0 0 18px;
+        color: var(--gold);
+        font-size: .73rem;
+        font-weight: 750;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+      .hero h1 {
+        max-width: 930px;
+        margin: 0;
+        font: 400 clamp(3.2rem, 8vw, 6.8rem)/.98 var(--serif);
+        letter-spacing: -.055em;
+      }
+      .hero h1 em { color: var(--gold); font-weight: 400; }
+      .hero-copy {
+        max-width: 650px;
+        margin: 26px 0 0;
+        color: rgb(255 255 255 / 90%);
+        font-size: 1.05rem;
+        line-height: 1.75;
+      }
+      .hero-link {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        margin-top: 24px;
+        border: 1px solid rgb(255 255 255 / 76%);
+        border-radius: 999px;
+        padding: 0 18px;
+        background: rgb(20 23 43 / 30%);
+        color: white;
+        font-size: .82rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background .2s ease, color .2s ease;
+      }
+      .hero-link:hover { background: white; color: var(--blue-dark); }
+      .intro {
+        display: grid;
+        grid-template-columns: .8fr 1.2fr;
+        gap: 72px;
+        align-items: start;
+        padding-block: 96px 82px;
+      }
+      .section-label { color: var(--blue); }
+      .intro h2, .story h2 {
+        margin: 0;
+        font: 400 clamp(2.4rem, 5vw, 4.2rem)/1.04 var(--serif);
+        letter-spacing: -.045em;
+      }
+      .intro h2 em, .story h2 em { color: var(--blue); }
+      .intro-copy p, .story-copy p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        line-height: 1.85;
+      }
+      .gallery {
+        padding-block: 0 88px;
+      }
+      .gallery-heading {
+        margin: 0 0 24px;
+        font: 400 clamp(2rem, 4vw, 3rem)/1.1 var(--serif);
+        letter-spacing: -.04em;
+      }
+      .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .photo {
+        overflow: hidden;
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: white;
+      }
+      .photo img { display: block; width: 100%; height: auto; }
+      .photo figcaption {
+        padding: 12px 15px;
+        color: var(--muted);
+        font-size: .78rem;
+        line-height: 1.5;
+      }
+      .album-link {
+        display: inline-flex;
+        margin-top: 20px;
+        color: var(--blue);
+        font-size: .84rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .album-link:hover { text-decoration: underline; }
+      .story {
+        padding-block: 84px;
+        border-top: 1px solid var(--line);
+        background: linear-gradient(135deg, #f1f5f6, #fff5eb 70%, #f8f2fb);
+      }
+      .story-inner {
+        display: grid;
+        grid-template-columns: .8fr 1.2fr;
+        gap: 72px;
+        align-items: start;
+      }
+      .story h2 { font-size: clamp(2.2rem, 4.2vw, 3.5rem); }
+      .story-copy p:last-child { margin-bottom: 0; }
+      .reflection { padding-block: 90px; }
+      .reflection-inner { max-width: 790px; margin-inline: auto; }
+      .reflection h2 {
+        margin: 0 0 20px;
+        font: 400 clamp(2.5rem, 5vw, 4rem)/1.04 var(--serif);
+        letter-spacing: -.045em;
+      }
+      .reflection p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        line-height: 1.85;
+      }
+      .reflection .closing {
+        margin-top: 28px;
+        color: var(--blue-dark);
+        font: italic 1.35rem/1.6 var(--serif);
+      }
+      footer { padding: 25px 0; background: #25233c; color: white; }
+      .footer-inner { display: flex; justify-content: space-between; gap: 20px; font-size: .78rem; }
+      .footer-inner a { text-decoration: none; }
+      .footer-inner a:hover { color: var(--gold); }
+
+      @media (max-width: 760px) {
+        .topbar { align-items: flex-start; flex-direction: column; gap: 14px; padding: 20px 24px; }
+        .nav { gap: 18px; }
+        .hero { min-height: 700px; min-height: 88svh; padding-bottom: 54px; }
+        .intro, .story-inner { grid-template-columns: 1fr; gap: 24px; }
+        .intro { padding-block: 70px 58px; }
+        .story { padding-block: 66px; }
+        .reflection { padding-block: 70px; }
+      }
+      @media (max-width: 560px) {
+        .wrap { width: min(1120px, calc(100% - 32px)); }
+        .hero h1 { font-size: clamp(3rem, 14vw, 4.5rem); }
+        .photo-grid { grid-template-columns: 1fr; gap: 12px; }
+        .footer-inner { flex-direction: column; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="topbar">
+        <a class="wordmark" href="index.html#home" aria-label="Shajee Kitangoth home">
+          <img src="logo.svg" alt="">
+          <span>SHAJEE KITANGOTH</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html#about">About</a>
+          <a href="index.html#work">Consulting</a>
+          <a href="index.html#photography">Photography</a>
+          <a href="travel.html" aria-current="page">Travel</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+      </div>
+      <figure class="hero-photo">
+        <img src="travel-assets/mount-fuji/father-daughter-rain.jpg" alt="Father and daughter smiling together in rain jackets on Mount Fuji" fetchpriority="high">
+      </figure>
+      <div class="wrap hero-content">
+        <p class="eyebrow">Mount Fuji · Japan · 2024</p>
+        <h1>A maiden trek <em>without a warm-up</em></h1>
+        <p class="hero-copy">My daughter's first trek began with loose volcanic gravel, steep uphill grades and thin air. Then the rain set in. We slowed down, looked after each other and kept moving one careful step at a time.</p>
+        <a class="hero-link" href="#story">Read the story <span aria-hidden="true">↓</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap intro">
+        <div>
+          <p class="section-label">A first climb, together</p>
+          <h2>The goal wasn't pace. <em>It was taking each step side by side.</em></h2>
+        </div>
+        <div class="intro-copy">
+          <p>When you take someone on a first trek, you imagine a gentle introduction. Mount Fuji had other ideas: loose volcanic gravel, an unrelenting climb and air that grew thinner with every step.</p>
+          <p>Watching my daughter find her balance and rhythm changed the way I experienced the mountain. I focused on her energy, keeping the mood light when our legs began to ache, and seeing her confidence grow with each stretch of trail.</p>
+        </div>
+      </section>
+
+      <section class="gallery" aria-labelledby="gallery-heading">
+        <div class="wrap">
+          <p class="section-label">A few moments from the climb</p>
+          <h2 class="gallery-heading" id="gallery-heading">Volcanic slopes, rain and clouds below</h2>
+          <div class="photo-grid">
+            <figure class="photo">
+              <img src="travel-assets/mount-fuji/volcanic-trail.jpg" alt="A hiker carefully climbs Mount Fuji's rocky volcanic trail above the clouds" loading="lazy">
+              <figcaption>Loose volcanic rock made every step deliberate.</figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="travel-assets/mount-fuji/steep-trail-climb.jpg" alt="A climber in a bright jacket and red backpack works up Mount Fuji's steep volcanic trail" loading="lazy">
+              <figcaption>Finding our footing on the steep, loose volcanic slope.</figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="travel-assets/mount-fuji/trail-above-clouds.jpg" alt="A broad view down Mount Fuji's rocky trail, with other climbers and clouds below" loading="lazy">
+              <figcaption>The mountain's scale opened up above the cloud layer.</figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="travel-assets/mount-fuji/torii-above-clouds.jpg" alt="A wooden torii gate on Mount Fuji's dark volcanic slope above a sea of clouds" loading="lazy">
+              <figcaption>A brief still point above the cloud layer.</figcaption>
+            </figure>
+          </div>
+          <a class="album-link" href="https://photos.app.goo.gl/1dKztn7S4QED4sUn8" target="_blank" rel="noopener noreferrer">Open the shared Mount Fuji album <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="story" id="story">
+        <div class="wrap story-inner">
+          <div>
+            <p class="section-label">Walking through the downpour</p>
+            <h2>A smaller world. <em>A shared effort.</em></h2>
+          </div>
+          <div class="story-copy">
+            <p>Once the rain began, it stayed with us for the rest of the climb. Wet volcanic stone and slick rock called for slower, more thoughtful footing. Even with rain gear, the cool damp air tested our warmth and endurance.</p>
+            <p>Mist narrowed the view to the path, the next marker and the person beside us. With fewer distractions, the climb became a rhythm of careful steps, rain on our hoods and small encouragements to keep going.</p>
+            <p>In daylight, Mount Fuji's raw character was all around us: dark ridges, rugged slopes and slate tones shifting beneath the heavy sky. We could see the scale of the mountain and share the small moments of grit and humour along the way.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="reflection">
+        <div class="wrap reflection-inner">
+          <p class="section-label">What stays with you</p>
+          <h2>A first trek, remembered for the way we climbed it.</h2>
+          <p>A rain-soaked first hike on a demanding mountain wasn't the easiest introduction to trekking. But my daughter learned what persistence feels like when conditions aren't ideal, and I got to watch her confidence take root step by step.</p>
+          <p>Sharing that climb side by side made Mount Fuji a memory I wouldn't trade for the clearest sky in the world.</p>
+          <p class="closing">Sometimes the best view is the person beside you, still taking the next step.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>© 2026 Shajee Kitangoth</span>
+        <a href="travel.html">Back to travel stories</a>
+      </div>
+    </footer>
+  </body>
+</html>
