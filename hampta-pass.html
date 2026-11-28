@@ -66,29 +66,31 @@
         overflow: hidden;
         isolation: isolate;
         padding: 150px 0 76px;
-        background: linear-gradient(145deg, #97c6c4 0%, #d7d9c9 42%, #eabf9b 100%);
+        background: #29345b;
         color: white;
       }
-      .hero::before, .hero::after {
+      .hero-photo {
         position: absolute;
         z-index: -1;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        content: "";
-        pointer-events: none;
+        inset: 0;
+        margin: 0;
+      }
+      .hero-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 42%;
       }
       .hero::before {
-        height: 73%;
-        background: linear-gradient(135deg, #667f82, #29345b 76%);
-        clip-path: polygon(0 55%, 13% 31%, 23% 58%, 40% 4%, 54% 46%, 69% 19%, 82% 55%, 100% 15%, 100% 100%, 0 100%);
-      }
-      .hero::after {
-        height: 48%;
+        position: absolute;
+        z-index: 0;
+        inset: 0;
         background:
-          linear-gradient(180deg, transparent, rgb(24 29 47 / 86%)),
-          linear-gradient(135deg, #36485a, #1d273b);
-        clip-path: polygon(0 43%, 17% 15%, 31% 57%, 49% 25%, 64% 57%, 80% 6%, 100% 45%, 100% 100%, 0 100%);
+          linear-gradient(90deg, rgb(20 23 43 / 78%), rgb(20 23 43 / 30%) 76%),
+          linear-gradient(0deg, rgb(20 23 43 / 70%), transparent 82%);
+        content: "";
+        pointer-events: none;
       }
       .hero-content { position: relative; z-index: 1; }
       .eyebrow {
@@ -169,6 +171,33 @@
         margin: 0 0 18px;
         color: var(--muted);
         line-height: 1.85;
+      }
+      .photo-gallery { padding-block: 0 96px; }
+      .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .trail-photo {
+        overflow: hidden;
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: white;
+      }
+      .trail-photo-wide { grid-column: 1 / -1; }
+      .trail-photo img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+      .trail-photo-wide img { aspect-ratio: 3.4 / 1; }
+      .trail-photo figcaption {
+        padding: 12px 15px;
+        color: var(--muted);
+        font-size: .78rem;
+        line-height: 1.5;
       }
       .section-label {
         margin: 0 0 18px;
@@ -283,6 +312,9 @@
           <a href="index.html#contact">Contact</a>
         </nav>
       </div>
+      <figure class="hero-photo">
+        <img src="travel-assets/hampta-pass/hampta-pass-hero.jpg" alt="A trekker pauses for a selfie among green slopes and rocky mountains" fetchpriority="high">
+      </figure>
       <div class="wrap hero-content">
         <p class="eyebrow">Indian Himalayas · 2025</p>
         <h1>The Hampta <em>Pass</em> trek</h1>
@@ -307,6 +339,35 @@
         <div class="intro-copy">
           <p>Some places leave a mark long after the journey ends. Hampta Pass was one of them: a route between the green valleys of Kullu and the rugged, almost otherworldly terrain of Lahaul.</p>
           <p>Over four days, forest paths opened into wildflower meadows, icy streams and snow-covered slopes. Each camp brought a different kind of mountain quiet—and the climb to the pass brought the unforgettable view from the other side.</p>
+        </div>
+      </section>
+
+      <section class="photo-gallery" aria-labelledby="photos-heading">
+        <div class="wrap">
+          <p class="section-label">Moments from the trail</p>
+          <h2 class="days-heading" id="photos-heading">The mountains, <em>along the way</em></h2>
+          <div class="photo-grid">
+            <figure class="trail-photo trail-photo-wide">
+              <img src="travel-assets/hampta-pass/trail-panorama.jpg" alt="Trekkers crossing a green mountain valley in the rain" loading="lazy">
+              <figcaption>A rainy stretch through the lush valley.</figcaption>
+            </figure>
+            <figure class="trail-photo">
+              <img src="travel-assets/hampta-pass/stream-crossing.jpg" alt="Fast water rushing around boulders in a glacial stream" loading="lazy">
+              <figcaption>An icy stream crossing on the route.</figcaption>
+            </figure>
+            <figure class="trail-photo">
+              <img src="travel-assets/hampta-pass/cloudy-trail.jpg" alt="A trekker pauses on a rocky path as clouds cover the mountain valley" loading="lazy">
+              <figcaption>The trail disappearing into the clouds.</figcaption>
+            </figure>
+            <figure class="trail-photo">
+              <img src="travel-assets/hampta-pass/trekkers-on-the-pass.jpg" alt="Trek group climbing a steep, rocky section in misty weather" loading="lazy">
+              <figcaption>Making our way over the high, rocky trail.</figcaption>
+            </figure>
+            <figure class="trail-photo">
+              <img src="travel-assets/hampta-pass/rocky-high-trail.jpg" alt="A steep field of rocks fades into cloud on the high mountain trail" loading="lazy">
+              <figcaption>Cloud and rock on the climb toward the pass.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
