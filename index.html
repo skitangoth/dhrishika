@@ -176,6 +176,21 @@
       }
       .about-grid .section-heading { margin-top: 0; }
       .about-copy p { margin: 0 0 20px; color: var(--muted); line-height: 1.85; }
+      .about-photo {
+        margin: 32px 0 0;
+        overflow: hidden;
+        aspect-ratio: 3 / 4;
+        border: 1px solid rgb(41 52 91 / 12%);
+        border-radius: 18px;
+        background: #e9e5e3;
+      }
+      .about-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 28% 48%;
+      }
       .interests {
         display: flex;
         flex-wrap: wrap;
@@ -459,10 +474,15 @@
           <div>
             <p class="eyebrow">About Shajee</p>
             <h2 class="section-heading">One life,<br><em>many frequencies.</em></h2>
+            <figure class="about-photo">
+              <img src="about-shajee.jpg" alt="Portrait of Shajee Kitangoth" loading="lazy" decoding="async">
+            </figure>
           </div>
           <div class="about-copy">
-            <p>With more than three decades in industrial process automation and semiconductor design, Shajee Kitangoth’s expertise spans ASIC and physical-design methodology, low-power implementation and sign-off, and design automation across technology nodes from 180 nm to 2 nm.</p>
-            <p>At Qualcomm, he served as Technical Manager, building technical teams and leading initiatives in physical design, low-power sign-off, electromigration (EM) and power analysis. He also brought deep expertise in library data and quality management and contributed to major tape-outs. At Intel, he developed automation for IP quality checks, cutting one process’s turnaround time from about 30 days to 7–8. Today, he applies this experience to independent VLSI consulting. Outside engineering, Shajee enjoys travel, photography and music.</p>
+            <p>Shajee’s beginnings trace back to Maniyoor, a small village in Kannur district, Kerala—land of looms and lore—where electricity was still off the map. At nine, moving to a larger village meant walking out with a torch to check which streetlights were glowing: less utility inspection, more early field research.</p>
+            <p>Secondary school wrapped up there, and higher secondary in Trichy put a soldering iron and an old analogue multimeter in his hands. Mixer grinders, iron boxes, and everyday appliances became his first lab.</p>
+            <p>His maiden repair was his father’s Murphy radio, which went in hopeful and came out permanently mute—a memorable debut. Then Nagalakshmi Aunty (Sudha Aunty to the kids, as Sudha’s mother) offered three or four pocket radios. Borrowing parts from the broken ones until one worked was a small victory that woke up the engineer.</p>
+            <p>An engineering degree from Mangalore University led to Bengaluru in 1992—and three-plus corporate decades later, he’s stepped away from the office to make room for <a href="https://dhrishika.in/travel.html">Travel</a>, photography, and music, all anchored by the curiosity that started with a pocket radio.</p>
             <div class="interests" aria-label="Interests">
               <a class="interest" href="vlsi-design.html">VLSI design</a>
               <span class="interest">Independent consulting</span>
