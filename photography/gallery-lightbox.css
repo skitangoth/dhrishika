@@ -1,0 +1,93 @@
+.photo-viewer {
+  width: min(1100px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  padding: 64px 28px 20px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 16px;
+  background: #201f28;
+  color: #fff;
+}
+
+.photo-viewer::backdrop { background: rgb(10 10 14 / 88%); }
+
+.photo-viewer-content {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 16px;
+  height: min(82vh, 900px);
+}
+
+.photo-viewer-figure {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.photo-viewer-image {
+  display: block;
+  max-width: 100%;
+  max-height: calc(82vh - 56px);
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.photo-viewer-control {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 12%);
+  color: inherit;
+  font: inherit;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.photo-viewer-control:hover:not(:disabled) { background: rgb(255 255 255 / 24%); }
+.photo-viewer-control:disabled { opacity: .35; cursor: default; }
+.photo-viewer-control:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.photo-viewer-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.photo-viewer-previous { grid-column: 1; grid-row: 1; }
+.photo-viewer-next { grid-column: 3; grid-row: 1; }
+
+.photo-viewer-count {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 0;
+  color: rgb(255 255 255 / 78%);
+  font-size: .85rem;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .photo-viewer {
+    width: calc(100vw - 16px);
+    max-height: calc(100vh - 16px);
+    padding: 56px 8px 16px;
+  }
+
+  .photo-viewer-content {
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    gap: 4px;
+    height: min(78vh, 900px);
+  }
+
+  .photo-viewer-image { max-height: calc(78vh - 56px); }
+  .photo-viewer-control { width: 40px; height: 40px; }
+}
