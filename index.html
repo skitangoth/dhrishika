@@ -174,10 +174,14 @@
         gap: 90px;
         align-items: start;
       }
-      .about-grid .section-heading { margin-top: 0; }
+      .about-grid .section-heading {
+        margin: 0 0 16px;
+        font-size: clamp(1.2rem, 2.1vw, 2rem);
+      }
       .about-copy p { margin: 0 0 20px; color: var(--muted); line-height: 1.85; }
       .about-photo {
-        margin: 32px 0 0;
+        width: 80%;
+        margin: 0;
         overflow: hidden;
         aspect-ratio: 3 / 4;
         border: 1px solid rgb(41 52 91 / 12%);
@@ -352,6 +356,8 @@
         .hero-note { right: 12%; bottom: 8%; width: 230px; }
         .section { padding: 76px 0; }
         .about-grid { grid-template-columns: 1fr; gap: 5px; }
+        .about-grid .section-heading { font-size: clamp(1.3rem, 5.5vw, 2rem); }
+        .about-photo { width: 100%; margin-bottom: 20px; }
         .services-grid { grid-template-columns: 1fr; gap: 5px; }
         .service { min-height: 0; padding: 22px; }
         .service h3 { margin: 13px 0 8px; }
@@ -402,7 +408,7 @@
         <div class="wrap about-grid">
           <div>
             <p class="eyebrow">About Shajee</p>
-            <h2 class="section-heading">One life,<br><em>many frequencies.</em></h2>
+            <h2 class="section-heading">One life, <em>many frequencies.</em></h2>
             <figure class="about-photo">
               <img src="about-shajee.jpg" alt="Portrait of Shajee Kitangoth" loading="lazy" decoding="async">
             </figure>
