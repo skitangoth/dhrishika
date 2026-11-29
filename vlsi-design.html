@@ -110,6 +110,10 @@
         transition: background .2s ease, transform .2s ease;
       }
       .button:hover { background: var(--green); transform: translateY(-2px); }
+      .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 30px; }
+      .hero-actions .button { margin-top: 0; }
+      .hero-link { color: var(--green-dark); font-size: .86rem; font-weight: 700; text-decoration: none; }
+      .hero-link:hover { color: var(--green); text-decoration: underline; }
       .chip-art {
         position: absolute;
         top: 50%;
@@ -120,25 +124,44 @@
         transform: translateY(-42%);
         pointer-events: none;
       }
-      .section { padding-block: 92px; }
-      .intro {
-        display: grid;
-        grid-template-columns: .8fr 1.2fr;
-        gap: 76px;
-        align-items: start;
+      .video-section {
+        padding-block: 76px 84px;
+        background: linear-gradient(135deg, #fffaf1, #f2efff 65%, #edf8f5);
       }
-      .section-title {
+      .video-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 32px;
+        margin-bottom: 26px;
+      }
+      .video-heading h2 {
         margin: 0;
-        font: 400 clamp(2.4rem, 5vw, 4rem)/1.05 var(--serif);
-        letter-spacing: -.045em;
+        font: 400 clamp(2.1rem, 4.5vw, 3.5rem)/1.08 var(--serif);
+        letter-spacing: -.04em;
       }
-      .section-title em { color: var(--green); font-weight: 400; }
-      .intro-copy p, .timeline-card p, .focus-card p {
+      .video-summary { max-width: 360px; margin: 0 0 4px; color: var(--muted); line-height: 1.75; }
+      .video-frame {
+        overflow: hidden;
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: #171824;
+        box-shadow: 0 18px 48px rgb(37 35 60 / 12%);
+      }
+      .video-frame video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #171824; }
+      .video-frame figcaption { padding: 14px 18px; background: white; color: var(--muted); font-size: .8rem; line-height: 1.55; }
+      .video-transcript { margin-top: 14px; border-top: 1px solid var(--line); }
+      .video-transcript summary { padding-block: 18px; color: var(--green-dark); cursor: pointer; font-size: .9rem; font-weight: 700; }
+      .video-transcript div { max-width: 820px; color: var(--muted); line-height: 1.8; }
+      .video-transcript p { margin: 0 0 14px; }
+      .section { padding-block: 76px; }
+      .focus-card p {
         margin: 0 0 16px;
         color: var(--muted);
         line-height: 1.8;
       }
-      .intro-copy p:last-child, .timeline-card p:last-child, .focus-card p:last-child { margin-bottom: 0; }
+      .focus-card p:last-child { margin-bottom: 0; }
       .expertise { background: linear-gradient(135deg, #fff0e8, #f7eafa 55%, #e9f5ee); }
       .section-heading {
         max-width: 720px;
@@ -152,7 +175,7 @@
         gap: 15px;
       }
       .focus-card {
-        min-height: 205px;
+        min-height: 168px;
         border: 1px solid rgb(222 216 229 / 90%);
         border-radius: 12px;
         padding: 24px;
@@ -221,7 +244,8 @@
         .nav { gap: 18px; }
         .hero { min-height: 720px; min-height: 90svh; align-items: end; padding-bottom: 62px; }
         .chip-art { top: 39%; right: -12%; width: 70vw; opacity: .17; }
-        .intro { grid-template-columns: 1fr; gap: 26px; }
+        .video-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+        .video-summary { max-width: 600px; }
         .section { padding-block: 70px; }
         .node-inner, .contact-inner { align-items: flex-start; flex-direction: column; }
         .contact .button { margin-top: 4px; }
@@ -260,8 +284,11 @@
         <div class="wrap hero-content">
           <p class="eyebrow">VLSI design · ASIC · Physical design · Sign-off</p>
           <h1>Building better methods for <em>complex silicon.</em></h1>
-          <p class="hero-copy">More than three decades across industrial process automation and semiconductor design, with experience in implementation, sign-off, quality and design automation.</p>
-          <a class="button" href="#expertise">Explore technical strengths <span aria-hidden="true">↓</span></a>
+          <p class="hero-copy">Three decades across industrial automation and semiconductor design, with a focus on practical physical-design, sign-off and automation methods.</p>
+          <div class="hero-actions">
+            <a class="button" href="#profile-video">Watch the 2-minute profile <span aria-hidden="true">↓</span></a>
+            <a class="hero-link" href="#expertise">Explore technical strengths</a>
+          </div>
         </div>
         <svg class="chip-art" viewBox="0 0 440 360" fill="none" aria-hidden="true">
           <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
@@ -289,39 +316,59 @@
         </svg>
       </section>
 
-      <section class="section">
-        <div class="wrap intro">
-          <div>
-            <p class="eyebrow">Engineering experience</p>
-            <h2 class="section-title">From process control to <em>advanced silicon.</em></h2>
+      <section class="video-section" id="profile-video" aria-labelledby="video-heading">
+        <div class="wrap">
+          <div class="video-heading">
+            <div>
+              <p class="eyebrow">Career in motion · 2 minutes</p>
+              <h2 id="video-heading">From control systems to silicon.</h2>
+            </div>
+            <p class="video-summary">The career story in two minutes. Explore the technical focus areas and career timeline below.</p>
           </div>
-          <div class="intro-copy">
-            <p>Shajee Kitangoth’s career spans industrial process automation and semiconductor design. His experience brings together ASIC and physical-design methodology, low-power implementation and sign-off, library quality, and design automation.</p>
-            <p>At Qualcomm, he served as Technical Manager, helping build technical teams and leading initiatives in physical design, low-power sign-off, electromigration (EM) and power analysis. His library-data and quality-management expertise contributed to major tape-outs. At Intel, he developed automation for IP quality checks, reducing one process’s turnaround time from about 30 days to 7–8.</p>
-          </div>
+          <figure class="video-frame">
+            <video controls playsinline preload="metadata" poster="vlsi-resume-poster.jpg" aria-label="Two-minute narrated video résumé for Shajee Kitangoth">
+              <source src="vlsi-resume-2min.mp4" type="video/mp4">
+              <track kind="captions" src="vlsi-resume-captions.vtt" srclang="en" label="English" default>
+              Your browser does not support embedded video. Please use the transcript below.
+            </video>
+            <figcaption>Two-minute narrated profile · English captions available</figcaption>
+          </figure>
+          <details class="video-transcript">
+            <summary>Read the voice-over transcript</summary>
+            <div>
+              <p>My career has taken me from process plants to advanced silicon. I'm Shajee Kitangoth.</p>
+              <p>I started in industrial process automation, installing control systems and programming PLCs. Later in Saudi Arabia, I led a team of more than fifty at a process plant.</p>
+              <p>I moved into semiconductor design, working on analog circuits, custom layout and characterization. Then at Future Techno Design, I helped design teams across India adopt Avanti tools and flows.</p>
+              <p>At Qualcomm, I served as Technical Manager and helped build technical teams. Together, we expanded our work across physical design, low-power implementation and sign-off, formal verification, EM and power analysis. I also worked on library quality, methodology and tape-out readiness. The real reward was seeing teams deliver strong designs consistently.</p>
+              <p>At Intel, I focused on IP and library quality. By automating key checks, we brought one review cycle down from around thirty days to just seven or eight.</p>
+              <p>Over three decades, I've worked across technology nodes from 180 nanometres down to 2 nanometres. My foundation is a degree in Electronics and Communication Engineering.</p>
+              <p>Today, I bring that experience to independent VLSI consulting, helping teams with implementation, sign-off, quality and automation. Outside work, travel, photography and music keep me curious.</p>
+              <p>That's the story so far. I'm Shajee Kitangoth. Let's build what's next.</p>
+            </div>
+          </details>
         </div>
       </section>
 
       <section class="section expertise" id="expertise">
         <div class="wrap">
           <p class="eyebrow">Areas of focus</p>
-          <h2 class="section-heading">Deep technical work, connected by quality and method.</h2>
+          <h2 class="section-heading">Technical strengths for complex silicon.</h2>
           <div class="focus-grid">
             <article class="focus-card">
               <h3>ASIC &amp; physical design</h3>
-              <p>Implementation methodology, semi-custom design, design-process reviews and tape-out readiness across complex projects.</p>
+              <p>Physical-design methodology, semi-custom implementation and tape-out readiness.</p>
             </article>
             <article class="focus-card">
               <h3>Low-power &amp; sign-off</h3>
-              <p>Low-power sign-off, CPF and UPF modelling, multi-voltage implementation, formal verification, EM and power analysis.</p>
+              <p>CPF/UPF, multi-voltage flows, formal checks, EM and power analysis.</p>
             </article>
             <article class="focus-card">
               <h3>Libraries &amp; quality</h3>
-              <p>Library-data management and quality checks for IP components, supported by close work with vendors and cross-functional teams.</p>
+              <p>Library-data quality, IP release checks and vendor coordination.</p>
             </article>
             <article class="focus-card">
               <h3>Automation &amp; leadership</h3>
-              <p>Design-review and quality automation, technical team building, cross-site collaboration and delivery of major tape-outs.</p>
+              <p>Review automation, team building and cross-site technical delivery.</p>
             </article>
           </div>
         </div>
@@ -330,27 +377,23 @@
       <section class="section career">
         <div class="wrap">
           <p class="eyebrow">A career across systems</p>
-          <h2 class="section-heading">Experience shaped in the field and the design centre.</h2>
+          <h2 class="section-heading">Career, at a glance.</h2>
           <div class="timeline">
             <article class="timeline-card">
               <span class="period">1992–1997</span>
               <h3>Industrial process automation</h3>
-              <p>Installed and maintained process-control equipment, programmed PLCs and supported major plants across India. In Saudi Arabia, supervised a process plant and a team of more than 50.</p>
             </article>
             <article class="timeline-card">
               <span class="period">1997–2003</span>
               <h3>Semiconductor design &amp; EDA</h3>
-              <p>Worked on analog circuit design, custom layout and characterization, then supported design houses adopting EDA tools through training and process-flow guidance.</p>
             </article>
             <article class="timeline-card">
               <span class="period">2003–2019</span>
               <h3>Qualcomm India · Technical Manager</h3>
-              <p>Built teams across hard-macro implementation, low-power design and power analysis; contributed to sign-off methodology, library management and multiple tape-outs.</p>
             </article>
             <article class="timeline-card">
               <span class="period">2019–2026</span>
               <h3>Intel India · IP quality &amp; automation</h3>
-              <p>Developed automation to check library-component quality before release, cutting the turnaround from about 30 days to 7–8 days.</p>
             </article>
           </div>
         </div>
