@@ -70,8 +70,9 @@
         display: inline-flex;
         align-items: center;
         gap: 10px;
-        font-size: .85rem;
-        font-weight: 750;
+        font-family: "Apple Chancery", "Segoe Script", cursive;
+        font-size: 1.15rem;
+        font-weight: 400;
         letter-spacing: .02em;
         text-decoration: none;
       }
@@ -109,7 +110,7 @@
         content: "";
         pointer-events: none;
       }
-      .hero-content { position: relative; z-index: 1; }
+      .hero-main { position: relative; z-index: 1; }
       .hero h1 {
         max-width: 800px;
         margin: 0;
@@ -355,9 +356,10 @@
         .topbar { padding: 21px 18px; }
         .nav { gap: 15px; }
         .nav a { font-size: .75rem; }
-        .hero { min-height: 700px; min-height: 90svh; }
+        .hero { min-height: 770px; min-height: calc(90svh + 70px); padding-bottom: 150px; }
+        .hero-content { position: relative; }
         .hero h1 { font-size: clamp(3.5rem, 14vw, 6rem); }
-        .hero-note { right: 12%; bottom: 8%; width: 230px; }
+        .hero-note { top: 100%; right: 0; bottom: auto; width: 230px; }
         .section { padding: 76px 0; }
         .about-grid { grid-template-columns: 1fr; gap: 5px; }
         .about-grid .section-heading { font-size: clamp(1.3rem, 5.5vw, 2rem); }
@@ -372,10 +374,14 @@
         .collection-copy { padding: 22px; }
         .footer-row { flex-direction: column; gap: 8px; }
       }
+      @media (max-width: 540px) {
+        .topbar { align-items: flex-start; flex-direction: column; gap: 12px; }
+        .nav { flex-wrap: wrap; }
+      }
       @media (max-width: 420px) {
         .nav { gap: 10px; }
         .nav a { font-size: .68rem; }
-        .wordmark { font-size: .75rem; }
+        .wordmark { font-size: 1rem; }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -386,7 +392,7 @@
     <header class="topbar">
       <a class="wordmark" href="#home" aria-label="Shajee Kitangoth home">
         <img src="logo.svg" alt="">
-        <span>SHAJEE KITANGOTH</span>
+        <span>Shajee Kitangoth</span>
       </a>
       <nav class="nav" aria-label="Main navigation">
         <a href="#about">About</a>
@@ -400,12 +406,14 @@
     <main>
       <section class="hero" id="home">
         <div class="wrap hero-content">
-          <p class="eyebrow">VLSI design · Photography · Music</p>
-          <h1>Curious by nature.<span>Precise by design.</span></h1>
-          <p class="hero-copy">I’m Shajee Kitangoth — a VLSI design professional, independent consultant, and lifelong collector of places, photographs, and music.</p>
-          <a class="button" href="#work">Explore what I do <span aria-hidden="true">↘</span></a>
+          <div class="hero-main">
+            <p class="eyebrow">VLSI design · Photography · Music</p>
+            <h1>Curious by nature.<span>Precise by design.</span></h1>
+            <p class="hero-copy">I’m Shajee Kitangoth — a VLSI design professional, independent consultant, and lifelong collector of places, photographs, and music.</p>
+            <a class="button" href="#work">Explore what I do <span aria-hidden="true">↘</span></a>
+          </div>
+          <p class="hero-note"><span>A little engineering.</span><span>A lot of elsewhere.</span></p>
         </div>
-        <p class="hero-note"><span>A little engineering.</span><span>A lot of elsewhere.</span></p>
       </section>
 
       <section class="section about" id="about">
