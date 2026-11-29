@@ -200,6 +200,21 @@
         padding: 25px 20px;
         background: rgb(255 255 255 / 68%);
       }
+      .vlsi-service-link {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+        transition: background .2s ease, border-color .2s ease, transform .2s ease;
+      }
+      .vlsi-service-link:hover {
+        border-color: var(--green);
+        background: white;
+        transform: translateY(-2px);
+      }
+      .vlsi-service-link:focus-visible {
+        outline: 3px solid var(--green);
+        outline-offset: 4px;
+      }
       .service-number { color: var(--orange); font: italic 1rem var(--serif); }
       .service h3 { margin: 25px 0 12px; font: 400 1.65rem var(--serif); }
       .service .vlsi-title { position: relative; isolation: isolate; }
@@ -442,14 +457,14 @@
       <section class="section about" id="about">
         <div class="wrap about-grid">
           <div>
-            <p class="eyebrow">A bit about me</p>
+            <p class="eyebrow">About Shajee</p>
             <h2 class="section-heading">One life,<br><em>many frequencies.</em></h2>
           </div>
           <div class="about-copy">
-            <p>By day, I work in the detail-driven world of VLSI design. I’m now opening up to consultancy projects where I can bring that experience, focus, and problem-solving mindset to a team that needs it.</p>
-            <p>Outside the circuit diagrams, you’ll find me traveling with a camera, finding a new favorite track, or learning the craft of sound engineering. I like work that rewards curiosity — and experiences that give it somewhere new to go.</p>
+            <p>With more than three decades in industrial process automation and semiconductor design, Shajee Kitangoth’s expertise spans ASIC and physical-design methodology, low-power implementation and sign-off, and design automation across technology nodes from 180 nm to 2 nm.</p>
+            <p>At Qualcomm, he served as Technical Manager, building technical teams and leading initiatives in physical design, low-power sign-off, electromigration (EM) and power analysis. He also brought deep expertise in library data and quality management and contributed to major tape-outs. At Intel, he developed automation for IP quality checks, cutting one process’s turnaround time from about 30 days to 7–8. Today, he applies this experience to independent VLSI consulting. Outside engineering, Shajee enjoys travel, photography and music.</p>
             <div class="interests" aria-label="Interests">
-              <span class="interest">VLSI design</span>
+              <a class="interest" href="vlsi-design.html">VLSI design</a>
               <span class="interest">Independent consulting</span>
               <a class="interest" href="travel.html">Travel photography</a>
               <span class="interest">Music &amp; sound</span>
@@ -463,7 +478,7 @@
           <p class="eyebrow">Ways to work together</p>
           <h2 class="section-heading">Bringing clarity to <em>complex work.</em></h2>
           <div class="services-grid">
-            <article class="service">
+            <a class="service vlsi-service-link" href="vlsi-design.html" aria-label="Explore Shajee's VLSI design experience">
               <span class="service-number">01 / Design</span>
               <h3 class="vlsi-title">
                 <svg viewBox="0 0 220 90" fill="none" aria-hidden="true">
@@ -485,7 +500,7 @@
                 <span>VLSI design</span>
               </h3>
               <p>Experienced design support for teams building silicon — from focused project contributions to longer consultancy engagements.</p>
-            </article>
+            </a>
             <article class="service">
               <span class="service-number">02 / Collaboration</span>
               <h3 class="consultancy-title">

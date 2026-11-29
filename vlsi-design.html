@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff8f0">
+    <meta name="description" content="Shajee Kitangoth's experience in ASIC and physical design, low-power implementation, sign-off, quality, and design automation.">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <title>VLSI Design — Shajee Kitangoth</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #fff8f0;
+        --ink: #25233c;
+        --muted: #625f73;
+        --line: #ded8e5;
+        --green: #176a78;
+        --green-dark: #29345b;
+        --lime: #ffe08a;
+        --orange: #c75253;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      a:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+      .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+      .topbar {
+        position: absolute;
+        z-index: 2;
+        inset: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 28px max(24px, calc((100vw - 1120px) / 2));
+      }
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: .85rem;
+        font-weight: 750;
+        letter-spacing: .02em;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .wordmark img { display: block; width: 36px; height: 36px; }
+      .nav { display: flex; flex-wrap: wrap; gap: 24px; }
+      .nav a { color: #52615a; font-size: .83rem; text-decoration: none; }
+      .nav a:hover, .nav a:focus-visible { color: var(--green); }
+      .hero {
+        position: relative;
+        display: grid;
+        min-height: min(760px, 94svh);
+        align-items: center;
+        overflow: hidden;
+        padding: 150px 0 90px;
+        background:
+          radial-gradient(ellipse at 82% 28%, rgb(255 211 107 / 48%), transparent 28%),
+          radial-gradient(ellipse at 78% 78%, rgb(230 120 153 / 26%), transparent 32%),
+          radial-gradient(ellipse at 15% 85%, rgb(101 194 190 / 22%), transparent 30%),
+          linear-gradient(135deg, #fff8ed, #f8edff 58%, #e9f8f4);
+      }
+      .hero-content { position: relative; z-index: 1; max-width: 760px; }
+      .eyebrow {
+        margin: 0 0 18px;
+        color: var(--green);
+        font-size: .73rem;
+        font-weight: 750;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+      .hero h1 {
+        max-width: 760px;
+        margin: 0;
+        font: 400 clamp(3.2rem, 8vw, 6.6rem)/.98 var(--serif);
+        letter-spacing: -.06em;
+      }
+      .hero h1 em { color: var(--green); font-weight: 400; }
+      .hero-copy {
+        max-width: 620px;
+        margin: 25px 0 0;
+        color: #525064;
+        font-size: clamp(1rem, 1.8vw, 1.15rem);
+        line-height: 1.8;
+      }
+      .button {
+        display: inline-flex;
+        min-height: 50px;
+        align-items: center;
+        gap: 12px;
+        margin-top: 30px;
+        border-radius: 999px;
+        padding: 0 20px;
+        background: var(--green-dark);
+        color: white;
+        font-size: .86rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background .2s ease, transform .2s ease;
+      }
+      .button:hover { background: var(--green); transform: translateY(-2px); }
+      .chip-art {
+        position: absolute;
+        top: 50%;
+        right: max(2%, calc((100vw - 1420px) / 2));
+        width: min(43vw, 560px);
+        color: var(--green);
+        opacity: .24;
+        transform: translateY(-42%);
+        pointer-events: none;
+      }
+      .section { padding-block: 92px; }
+      .intro {
+        display: grid;
+        grid-template-columns: .8fr 1.2fr;
+        gap: 76px;
+        align-items: start;
+      }
+      .section-title {
+        margin: 0;
+        font: 400 clamp(2.4rem, 5vw, 4rem)/1.05 var(--serif);
+        letter-spacing: -.045em;
+      }
+      .section-title em { color: var(--green); font-weight: 400; }
+      .intro-copy p, .timeline-card p, .focus-card p {
+        margin: 0 0 16px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+      .intro-copy p:last-child, .timeline-card p:last-child, .focus-card p:last-child { margin-bottom: 0; }
+      .expertise { background: linear-gradient(135deg, #fff0e8, #f7eafa 55%, #e9f5ee); }
+      .section-heading {
+        max-width: 720px;
+        margin: 0 0 32px;
+        font: 400 clamp(2.2rem, 4vw, 3.4rem)/1.08 var(--serif);
+        letter-spacing: -.04em;
+      }
+      .focus-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+      }
+      .focus-card {
+        min-height: 205px;
+        border: 1px solid rgb(222 216 229 / 90%);
+        border-radius: 12px;
+        padding: 24px;
+        background: rgb(255 255 255 / 72%);
+      }
+      .focus-card h3 {
+        margin: 0 0 12px;
+        font: 400 1.55rem/1.2 var(--serif);
+      }
+      .career { background: #fffaf1; }
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .timeline-card {
+        border-top: 2px solid var(--green);
+        padding: 21px 20px 24px;
+        background: rgb(255 255 255 / 65%);
+      }
+      .timeline-card .period {
+        display: block;
+        margin-bottom: 9px;
+        color: var(--orange);
+        font-size: .72rem;
+        font-weight: 750;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      .timeline-card h3 {
+        margin: 0 0 10px;
+        font: 400 1.45rem/1.2 var(--serif);
+      }
+      .node-band {
+        padding-block: 42px;
+        background: var(--green-dark);
+        color: white;
+      }
+      .node-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .node-inner p { margin: 0; color: rgb(255 255 255 / 78%); line-height: 1.6; }
+      .node-range { color: var(--lime); font: 400 clamp(2.4rem, 6vw, 4.5rem)/1 var(--serif); white-space: nowrap; }
+      .contact {
+        padding-block: 82px;
+        background: linear-gradient(130deg, #edf8f5, #f3eaff 58%, #fff0e8);
+      }
+      .contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 36px; }
+      .contact h2 {
+        margin: 0;
+        font: 400 clamp(2.1rem, 4.5vw, 3.5rem)/1.08 var(--serif);
+        letter-spacing: -.04em;
+      }
+      .contact p { max-width: 610px; margin: 12px 0 0; color: var(--muted); line-height: 1.7; }
+      .contact .button { flex: 0 0 auto; margin: 0; }
+      footer { padding: 24px 0; background: #25233c; color: white; }
+      .footer-inner { display: flex; justify-content: space-between; gap: 20px; font-size: .8rem; }
+      .footer-inner a { text-decoration: none; }
+      .footer-inner a:hover { color: var(--lime); }
+
+      @media (max-width: 760px) {
+        .topbar { align-items: flex-start; flex-direction: column; gap: 14px; padding: 20px 24px; }
+        .nav { gap: 18px; }
+        .hero { min-height: 720px; min-height: 90svh; align-items: end; padding-bottom: 62px; }
+        .chip-art { top: 39%; right: -12%; width: 70vw; opacity: .17; }
+        .intro { grid-template-columns: 1fr; gap: 26px; }
+        .section { padding-block: 70px; }
+        .node-inner, .contact-inner { align-items: flex-start; flex-direction: column; }
+        .contact .button { margin-top: 4px; }
+      }
+      @media (max-width: 560px) {
+        .wrap { width: min(1120px, calc(100% - 32px)); }
+        .hero h1 { font-size: clamp(3rem, 13vw, 4.5rem); }
+        .focus-grid, .timeline { grid-template-columns: 1fr; }
+        .focus-card { min-height: auto; }
+        .node-range { white-space: normal; }
+        .footer-inner { flex-direction: column; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="index.html#home" aria-label="Shajee Kitangoth home">
+        <img src="logo.svg" alt="">
+        <span>SHAJEE KITANGOTH</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#work">Consulting</a>
+        <a href="index.html#photography">Photography</a>
+        <a href="travel.html">Travel</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap hero-content">
+          <p class="eyebrow">VLSI design · ASIC · Physical design · Sign-off</p>
+          <h1>Building better methods for <em>complex silicon.</em></h1>
+          <p class="hero-copy">More than three decades across industrial process automation and semiconductor design, with experience in implementation, sign-off, quality and design automation.</p>
+          <a class="button" href="#expertise">Explore technical strengths <span aria-hidden="true">↓</span></a>
+        </div>
+        <svg class="chip-art" viewBox="0 0 440 360" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+            <path d="M142 78V38H90V18M178 78V26h46V12M214 78V42h68V20M250 78V28h40V12M286 78V46h64V18"/>
+            <path d="M142 282v42H92v18M178 282v55h50v12M214 282v34h74v20M250 282v58h42v16M286 282v38h66v20"/>
+            <path d="M112 112H58V84H26M112 148H42v30H14M112 184H58v28H22M112 220H36v32H10M316 112h66V82h36M316 148h82v28h28M316 184h58v32h54M316 220h82v30h28"/>
+            <rect x="112" y="78" width="204" height="204" rx="12"/>
+            <rect x="148" y="114" width="132" height="132" rx="7"/>
+            <path d="M176 154h76M176 180h54M176 206h68"/>
+            <circle cx="90" cy="18" r="4" fill="currentColor"/>
+            <circle cx="224" cy="12" r="4" fill="currentColor"/>
+            <circle cx="290" cy="12" r="4" fill="currentColor"/>
+            <circle cx="350" cy="18" r="4" fill="currentColor"/>
+            <circle cx="92" cy="342" r="4" fill="currentColor"/>
+            <circle cx="228" cy="349" r="4" fill="currentColor"/>
+            <circle cx="292" cy="356" r="4" fill="currentColor"/>
+            <circle cx="352" cy="338" r="4" fill="currentColor"/>
+            <circle cx="26" cy="84" r="4" fill="currentColor"/>
+            <circle cx="14" cy="178" r="4" fill="currentColor"/>
+            <circle cx="10" cy="252" r="4" fill="currentColor"/>
+            <circle cx="418" cy="82" r="4" fill="currentColor"/>
+            <circle cx="428" cy="176" r="4" fill="currentColor"/>
+            <circle cx="426" cy="250" r="4" fill="currentColor"/>
+          </g>
+        </svg>
+      </section>
+
+      <section class="section">
+        <div class="wrap intro">
+          <div>
+            <p class="eyebrow">Engineering experience</p>
+            <h2 class="section-title">From process control to <em>advanced silicon.</em></h2>
+          </div>
+          <div class="intro-copy">
+            <p>Shajee Kitangoth’s career spans industrial process automation and semiconductor design. His experience brings together ASIC and physical-design methodology, low-power implementation and sign-off, library quality, and design automation.</p>
+            <p>At Qualcomm, he served as Technical Manager, helping build technical teams and leading initiatives in physical design, low-power sign-off, electromigration (EM) and power analysis. His library-data and quality-management expertise contributed to major tape-outs. At Intel, he developed automation for IP quality checks, reducing one process’s turnaround time from about 30 days to 7–8.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section expertise" id="expertise">
+        <div class="wrap">
+          <p class="eyebrow">Areas of focus</p>
+          <h2 class="section-heading">Deep technical work, connected by quality and method.</h2>
+          <div class="focus-grid">
+            <article class="focus-card">
+              <h3>ASIC &amp; physical design</h3>
+              <p>Implementation methodology, semi-custom design, design-process reviews and tape-out readiness across complex projects.</p>
+            </article>
+            <article class="focus-card">
+              <h3>Low-power &amp; sign-off</h3>
+              <p>Low-power sign-off, CPF and UPF modelling, multi-voltage implementation, formal verification, EM and power analysis.</p>
+            </article>
+            <article class="focus-card">
+              <h3>Libraries &amp; quality</h3>
+              <p>Library-data management and quality checks for IP components, supported by close work with vendors and cross-functional teams.</p>
+            </article>
+            <article class="focus-card">
+              <h3>Automation &amp; leadership</h3>
+              <p>Design-review and quality automation, technical team building, cross-site collaboration and delivery of major tape-outs.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section career">
+        <div class="wrap">
+          <p class="eyebrow">A career across systems</p>
+          <h2 class="section-heading">Experience shaped in the field and the design centre.</h2>
+          <div class="timeline">
+            <article class="timeline-card">
+              <span class="period">1992–1997</span>
+              <h3>Industrial process automation</h3>
+              <p>Installed and maintained process-control equipment, programmed PLCs and supported major plants across India. In Saudi Arabia, supervised a process plant and a team of more than 50.</p>
+            </article>
+            <article class="timeline-card">
+              <span class="period">1997–2003</span>
+              <h3>Semiconductor design &amp; EDA</h3>
+              <p>Worked on analog circuit design, custom layout and characterization, then supported design houses adopting EDA tools through training and process-flow guidance.</p>
+            </article>
+            <article class="timeline-card">
+              <span class="period">2003–2019</span>
+              <h3>Qualcomm India · Technical Manager</h3>
+              <p>Built teams across hard-macro implementation, low-power design and power analysis; contributed to sign-off methodology, library management and multiple tape-outs.</p>
+            </article>
+            <article class="timeline-card">
+              <span class="period">2019–2026</span>
+              <h3>Intel India · IP quality &amp; automation</h3>
+              <p>Developed automation to check library-component quality before release, cutting the turnaround from about 30 days to 7–8 days.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="node-band">
+        <div class="wrap node-inner">
+          <p>Hands-on experience across semiconductor technology generations.</p>
+          <strong class="node-range">180 nm <span aria-hidden="true">→</span> 2 nm</strong>
+        </div>
+      </section>
+
+      <section class="contact">
+        <div class="wrap contact-inner">
+          <div>
+            <p class="eyebrow">Independent VLSI consulting</p>
+            <h2>Bringing clarity to complex design work.</h2>
+            <p>For project support in physical design, sign-off, methodology, quality or automation, get in touch to discuss a potential fit.</p>
+          </div>
+          <a class="button" href="index.html#contact">Start a conversation <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>© 2026 Shajee Kitangoth</span>
+        <a href="index.html#work">Back to the home page</a>
+      </div>
+    </footer>
+  </body>
+</html>
