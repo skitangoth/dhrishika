@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eef1f3">
+    <meta name="description" content="Nine days on Kilimanjaro, from the Lemosho rainforest to Uhuru Peak and back to Moshi.">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <title>Nine Days on Kilimanjaro — Shajee Kitangoth</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #fffaf4;
+        --ink: #25233c;
+        --muted: #625f73;
+        --line: #ded8e5;
+        --blue: #2f6173;
+        --blue-dark: #202d3f;
+        --gold: #f2cf8a;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+      .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+      .topbar {
+        position: absolute;
+        z-index: 2;
+        inset: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 24px max(24px, calc((100vw - 1120px) / 2));
+        color: white;
+      }
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: .85rem;
+        font-weight: 750;
+        letter-spacing: .02em;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .wordmark img { display: block; width: 36px; height: 36px; }
+      .nav { display: flex; flex-wrap: wrap; gap: 24px; }
+      .nav a { font-size: .83rem; text-decoration: none; }
+      .nav a:hover, .nav a:focus-visible { color: var(--gold); }
+      .hero {
+        position: relative;
+        display: flex;
+        min-height: min(780px, 94svh);
+        align-items: end;
+        overflow: hidden;
+        isolation: isolate;
+        padding: 150px 0 76px;
+        background: var(--blue-dark);
+        color: white;
+      }
+      .hero-photo { position: absolute; z-index: -1; inset: 0; margin: 0; }
+      .hero-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 45%;
+      }
+      .hero::before {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgb(20 23 43 / 76%), rgb(20 23 43 / 26%) 78%),
+          linear-gradient(0deg, rgb(20 23 43 / 70%), transparent 82%);
+        content: "";
+        pointer-events: none;
+      }
+      .hero-content { position: relative; z-index: 1; }
+      .eyebrow, .section-label {
+        margin: 0 0 18px;
+        color: var(--gold);
+        font-size: .73rem;
+        font-weight: 750;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+      .hero h1 {
+        max-width: 930px;
+        margin: 0;
+        font: 400 clamp(3.2rem, 8vw, 6.8rem)/.98 var(--serif);
+        letter-spacing: -.055em;
+      }
+      .hero h1 em { color: var(--gold); font-weight: 400; }
+      .hero-subtitle {
+        margin: 20px 0 0;
+        color: rgb(255 255 255 / 92%);
+        font: italic clamp(1.2rem, 2.4vw, 1.65rem)/1.4 var(--serif);
+      }
+      .route {
+        max-width: 780px;
+        margin: 22px 0 0;
+        color: rgb(255 255 255 / 85%);
+        font-size: .82rem;
+        line-height: 1.8;
+      }
+      .intro {
+        display: grid;
+        grid-template-columns: .8fr 1.2fr;
+        gap: 72px;
+        align-items: start;
+        padding-block: 94px 78px;
+      }
+      .section-label { color: var(--blue); }
+      .intro h2, .albums h2 {
+        margin: 0;
+        font: 400 clamp(2.4rem, 5vw, 4.2rem)/1.04 var(--serif);
+        letter-spacing: -.045em;
+      }
+      .intro h2 em { color: var(--blue); }
+      .intro-copy p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        line-height: 1.85;
+      }
+      .days { padding-bottom: 82px; }
+      .days-heading { margin-bottom: 30px; }
+      .days-heading h2 {
+        margin: 0;
+        font: 400 clamp(2.1rem, 4vw, 3.2rem)/1.1 var(--serif);
+        letter-spacing: -.04em;
+      }
+      .day {
+        display: grid;
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        gap: 56px;
+        align-items: center;
+        padding-block: 40px;
+        border-top: 1px solid var(--line);
+      }
+      .day:nth-of-type(even) .day-photo,
+      .day:nth-of-type(even) .day-photo-pair { order: -1; }
+      .day h3 {
+        margin: 0 0 16px;
+        font: 400 clamp(1.65rem, 3vw, 2.2rem)/1.15 var(--serif);
+        letter-spacing: -.025em;
+      }
+      .day h3 span {
+        display: block;
+        margin-bottom: 9px;
+        color: var(--blue);
+        font: 750 .7rem/1.3 var(--sans);
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+      .day p { margin: 0; color: var(--muted); line-height: 1.85; }
+      .day-photo, .day-photo-pair figure {
+        overflow: hidden;
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: white;
+      }
+      .day-photo img, .day-photo-pair img { display: block; width: 100%; height: auto; }
+      figcaption {
+        padding: 11px 14px;
+        color: var(--muted);
+        font-size: .76rem;
+        line-height: 1.5;
+      }
+      .day-photo-pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .albums {
+        padding-block: 76px 86px;
+        background: linear-gradient(135deg, #f1f5f6, #fff5eb 70%, #f8f2fb);
+      }
+      .albums h2 { max-width: 760px; margin-bottom: 28px; }
+      .album-links { display: flex; flex-wrap: wrap; gap: 14px; }
+      .album-link {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        gap: 9px;
+        border: 1px solid var(--blue);
+        border-radius: 999px;
+        padding: 0 18px;
+        color: var(--blue);
+        font-size: .83rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background .2s ease, color .2s ease;
+      }
+      .album-link:hover { background: var(--blue); color: white; }
+      footer { padding: 25px 0; background: #25233c; color: white; }
+      .footer-inner { display: flex; justify-content: space-between; gap: 20px; font-size: .78rem; }
+      .footer-inner a { text-decoration: none; }
+      .footer-inner a:hover { color: var(--gold); }
+
+      @media (max-width: 760px) {
+        .topbar { align-items: flex-start; flex-direction: column; gap: 14px; padding: 20px 24px; }
+        .nav { gap: 18px; }
+        .hero { min-height: 700px; min-height: 88svh; padding-bottom: 54px; }
+        .intro, .day { grid-template-columns: 1fr; gap: 24px; }
+        .intro { padding-block: 70px 58px; }
+        .day { padding-block: 30px; }
+        .day:nth-of-type(even) .day-photo,
+        .day:nth-of-type(even) .day-photo-pair { order: initial; }
+        .days { padding-bottom: 60px; }
+      }
+      @media (max-width: 560px) {
+        .wrap { width: min(1120px, calc(100% - 32px)); }
+        .hero h1 { font-size: clamp(3rem, 14vw, 4.5rem); }
+        .day-photo-pair { grid-template-columns: 1fr; }
+        .album-links { flex-direction: column; align-items: flex-start; }
+        .footer-inner { flex-direction: column; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="topbar">
+        <a class="wordmark" href="index.html#home" aria-label="Shajee Kitangoth home">
+          <img src="logo.svg" alt="">
+          <span>SHAJEE KITANGOTH</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html#about">About</a>
+          <a href="index.html#work">Consulting</a>
+          <a href="index.html#photography">Photography</a>
+          <a href="travel.html" aria-current="page">Travel</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+      </div>
+      <figure class="hero-photo">
+        <img src="travel-assets/mount-kilimanjaro/uhuru-peak.jpg" alt="A climber at Uhuru Peak beside the Mount Kilimanjaro summit sign" fetchpriority="high">
+      </figure>
+      <div class="wrap hero-content">
+        <p class="eyebrow">Kilimanjaro · Tanzania · 2022</p>
+        <h1>Nine days on <em>Kilimanjaro</em></h1>
+        <p class="hero-subtitle">How I tricked my legs into climbing a giant volcano</p>
+        <p class="route">Lemosho Gate <span aria-hidden="true">→</span> Shira Plateau <span aria-hidden="true">→</span> Barranco <span aria-hidden="true">→</span> Uhuru Peak <span aria-hidden="true">→</span> Mweka Gate</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap intro">
+        <div>
+          <p class="section-label">A nine-day climb</p>
+          <h2>Rainforest trails, high camps, and <em>one unforgettable summit.</em></h2>
+        </div>
+        <div class="intro-copy">
+          <p>The journey began with a gear check and a walk through the rainforest. Over the next days, the trail climbed across the Shira Plateau, past Lava Tower and the Barranco Wall, and toward Barafu Camp.</p>
+          <p>Then came a midnight start, a sunrise at Stella Point, and the final push to Uhuru Peak. This is the story of nine days on Kilimanjaro—and the legs that kept finding one more step.</p>
+        </div>
+      </section>
+
+      <section class="wrap days" aria-labelledby="days-heading">
+        <div class="days-heading">
+          <p class="section-label">Day by day</p>
+          <h2 id="days-heading">The long way up</h2>
+        </div>
+
+        <article class="day">
+          <div>
+            <h3><span>Day 1</span>Touchdown &amp; gear reality check</h3>
+            <p>We landed at Kilimanjaro Airport and made our way to Babylon Lodge on the mountain's slopes. We met the guides, laid out our gear like optimistic cadets, and got the first briefing—the polite version before the mountain introduced itself.</p>
+          </div>
+          <figure class="day-photo">
+            <img src="travel-assets/mount-kilimanjaro/trekking-team.jpg" alt="The trekking group gathered together before setting out" loading="lazy">
+            <figcaption>The team before the climb began.</figcaption>
+          </figure>
+        </article>
+
+        <article class="day">
+          <div>
+            <h3><span>Day 2 · 4 hours</span>Lemosho Gate to Mti Mkubwa Camp</h3>
+            <p>After breakfast, we drove past Moshi and through scenic mountainside villages where folks had been living comfortably long before anyone invented trekking poles. With permits stamped, we stepped into the rainforest while our guide pointed out flora and fauna—mostly reminding us to watch our step rather than pose like nature photographers.</p>
+          </div>
+          <figure class="day-photo">
+            <img src="travel-assets/mount-kilimanjaro/lemosho-gate.jpg" alt="A trekker stands beside a Kilimanjaro National Park sign at Lemosho Gate" loading="lazy">
+            <figcaption>At the Lemosho Gate, where the route began.</figcaption>
+          </figure>
+        </article>
+
+        <article class="day">
+          <div>
+            <h3><span>Day 3 · 6 hours</span>Mkubwa to Shira Camp</h3>
+            <p>With packed lunches in hand and spirits high, we walked out of the rainforest and straight into Kilimanjaro's first pop quiz: a steady uphill climb onto the rim of the Shira Plateau. The air got thinner and the breeze brisker right around the time our calves started asking questions.</p>
+          </div>
+          <figure class="day-photo">
+            <img src="travel-assets/mount-kilimanjaro/rainforest-trail.jpg" alt="A narrow trail winds through the lush green Kilimanjaro rainforest" loading="lazy">
+            <figcaption>The rainforest gave way to open highlands.</figcaption>
+          </figure>
+        </article>
+
+        <article class="day">
+          <div>
+            <h3><span>Day 4 · 7 hours</span>Shira Plateau &amp; Moir Hut</h3>
+            <p>I finally caught my first glimpse of Kibo's glaciers—and a moonrise behind them that almost made me forget my legs were complaining. We wandered across the high moorlands past Shira 2 Camp toward Moir Hut by the Lent Hills, collecting free altitude points along the way.</p>
+          </div>
+          <figure class="day-photo">
+            <img src="travel-assets/mount-kilimanjaro/shira-camp.jpg" alt="Tents spread across a rugged high-altitude campsite on the Shira Plateau" loading="lazy">
+            <figcaption>A camp beneath the wide Shira Plateau sky.</figcaption>
+          </figure>
+        </article>
+
+        <article class="day">
+          <div>
+            <h3><span>Day 5 · 6 hours</span>Lava Tower &amp; down to Barranco Camp</h3>
+            <p>Welcome to mountain logic: hike way up, then hike back down so your body doesn't throw a tantrum later. We passed the Kibo junction, headed toward Lava Tower (the “Shark's Tooth”) and the Arrow Glacier turnoff, then dropped down to Barranco Camp for the night.</p>
+          </div>
+          <figure class="day-photo">
+            <img src="travel-assets/mount-kilimanjaro/highland-trail.jpg" alt="A rocky, high-altitude trail crosses Kilimanjaro's stark volcanic terrain" loading="lazy">
+            <figcaption>The landscape grew rockier as we climbed higher.</figcaption>
+          </figure>
+        </article>
+
+        <article class="day">
+          <div>
+            <h3><span>Day 6 · 5 hours</span>The Barranco Wall &amp; Karanga Camp</h3>
+            <p>I opened my eyes at Barranco Camp and saw a giant rock wall looking suspiciously vertical. Before I could panic, our crew zipped up it like colorful ants with turbo engines. Once we scrambled up too and passed the Mweka junction, we rolled into Karanga Valley feeling mildly heroic.</p>
+          </div>
+          <figure class="day-photo">
+            <img src="travel-assets/mount-kilimanjaro/barranco-wall-selfie.jpg" alt="Two trekkers take a quick selfie on the rocky Barranco Wall route" loading="lazy">
+            <figcaption>A quick pause on the Barranco Wall.</figcaption>
+          </figure>
+        </article>
+
+        <article class="day">
+          <div>
+            <h3><span>Day 7 · 5 hours</span>Karanga to Barafu Camp</h3>
+            <p>We connected with the Mweka Trail and climbed the rocky haul up to Barafu Hut, officially wrapping up the Southern Circuit with views of both Mawenzi and Kibo. It was an early dinner, an early bed, and the quiet dread-and-excitement combo of knowing midnight was coming soon.</p>
+          </div>
+          <figure class="day-photo">
+            <img src="travel-assets/mount-kilimanjaro/climbing-team-above-clouds.jpg" alt="The climbing team poses together at a high-altitude point on Kilimanjaro" loading="lazy">
+            <figcaption>The climbing team on the high mountain trail.</figcaption>
+          </figure>
+        </article>
+
+        <article class="day">
+          <div>
+            <h3><span>Day 8 · 16 hours</span>Summit day: Barafu to Uhuru Peak to Mweka Camp</h3>
+            <p>Midnight arrived right on schedule—rude. Our guide gave us a military-style briefing and altitude survival tips, and told us to store bottles upside down to outsmart the freeze. Headlamps on under a bright moon, breaks capped at 90 seconds because lingering meant turning into a popsicle.</p>
+            <p>At Stella Point (18,900 ft), sunrise appeared as my water turned solid. Making Uhuru Peak felt like winning a six-hour argument with myself, sealed with a loud “Jai Hind!” The wind made speeches tricky, so touching the glacier, biting an icicle, and vowing a more “Hakuna Matata” attitude had to do. Then came the long, knee-testing descent past Barafu to Mweka Camp in the misty upper forest for one final mountain dinner.</p>
+          </div>
+          <div class="day-photo-pair">
+            <figure>
+              <img src="travel-assets/mount-kilimanjaro/stella-point.jpg" alt="A climber stands beside the Stella Point sign on Kilimanjaro" loading="lazy">
+              <figcaption>At the Stella Point sign on the summit route.</figcaption>
+            </figure>
+            <figure>
+              <img src="travel-assets/mount-kilimanjaro/kibo-glacier-sunrise.jpg" alt="Sunrise light falls across the glacier and volcanic slopes of Kibo" loading="lazy">
+              <figcaption>First light over Kibo's glaciers.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="day">
+          <div>
+            <h3><span>Day 9</span>Down to Mweka Gate &amp; back to civilization</h3>
+            <p>One last muddy downhill push brought us to Mweka Gate to claim our hard-earned certificates, followed by an hour's walk to Mweka Village and a sweet ride back to Moshi—where hot showers and non-trail floors awaited.</p>
+          </div>
+          <figure class="day-photo">
+            <img src="travel-assets/mount-kilimanjaro/moshi-lodge.jpg" alt="Travelers gather in the courtyard after the Kilimanjaro climb" loading="lazy">
+            <figcaption>A gathering at the lodge after the trek.</figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <section class="albums" aria-labelledby="albums-heading">
+        <div class="wrap">
+          <p class="section-label">More from the journey</p>
+          <h2 id="albums-heading">See the climb through the photo albums</h2>
+          <div class="album-links">
+            <a class="album-link" href="https://photos.app.goo.gl/rghcf4hKTvvKJrpX7" target="_blank" rel="noopener noreferrer">Open Kilimanjaro photo album 1 <span aria-hidden="true">↗</span></a>
+            <a class="album-link" href="https://photos.app.goo.gl/XPYMqCA1YX9AF4pD9" target="_blank" rel="noopener noreferrer">Open Kilimanjaro photo album 2 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>© 2026 Shajee Kitangoth</span>
+        <a href="travel.html">Back to travel stories</a>
+      </div>
+    </footer>
+  </body>
+</html>
